@@ -19,8 +19,8 @@
       },
       {
         "kind": "buttons",
-        "left": 250.53125,
-        "right": 630.46875,
+        "left": 224.078125,
+        "right": 656.90625,
         "top": 252.15625,
         "bottom": 370.15625
       },
@@ -60,8 +60,8 @@
       },
       {
         "kind": "buttons",
-        "left": 322.03125,
-        "right": 701.96875,
+        "left": 295.578125,
+        "right": 728.40625,
         "top": 277.171875,
         "bottom": 395.171875
       },
@@ -83,7 +83,7 @@
   },
   {
     "width": 1200,
-    "height": 710,
+    "height": 734,
     "zones": [
       {
         "kind": "heading",
@@ -97,21 +97,21 @@
         "left": 204,
         "right": 996,
         "top": 220,
-        "bottom": 316
+        "bottom": 340
       },
       {
         "kind": "buttons",
-        "left": 410.03125,
-        "right": 789.96875,
-        "top": 284,
-        "bottom": 402
+        "left": 383.578125,
+        "right": 816.40625,
+        "top": 308,
+        "bottom": 426
       },
       {
         "kind": "terminal",
         "left": 216,
         "right": 984,
-        "top": 382,
-        "bottom": 670
+        "top": 406,
+        "bottom": 694
       },
       {
         "kind": "nav",
@@ -124,7 +124,7 @@
   },
   {
     "width": 1440,
-    "height": 718,
+    "height": 742,
     "zones": [
       {
         "kind": "heading",
@@ -138,21 +138,21 @@
         "left": 324,
         "right": 1116,
         "top": 228,
-        "bottom": 324
+        "bottom": 348
       },
       {
         "kind": "buttons",
-        "left": 530.03125,
-        "right": 909.96875,
-        "top": 292,
-        "bottom": 410
+        "left": 503.578125,
+        "right": 936.40625,
+        "top": 316,
+        "bottom": 434
       },
       {
         "kind": "terminal",
         "left": 336,
         "right": 1104,
-        "top": 390,
-        "bottom": 678
+        "top": 414,
+        "bottom": 702
       },
       {
         "kind": "nav",
@@ -165,7 +165,7 @@
   },
   {
     "width": 1920,
-    "height": 718,
+    "height": 742,
     "zones": [
       {
         "kind": "heading",
@@ -179,21 +179,21 @@
         "left": 564,
         "right": 1356,
         "top": 228,
-        "bottom": 324
+        "bottom": 348
       },
       {
         "kind": "buttons",
-        "left": 770.03125,
-        "right": 1149.96875,
-        "top": 292,
-        "bottom": 410
+        "left": 743.578125,
+        "right": 1176.40625,
+        "top": 316,
+        "bottom": 434
       },
       {
         "kind": "terminal",
         "left": 576,
         "right": 1344,
-        "top": 390,
-        "bottom": 678
+        "top": 414,
+        "bottom": 702
       },
       {
         "kind": "nav",
