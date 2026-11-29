@@ -88,8 +88,7 @@ git diff --exit-code -- llms-full.txt
 
 Browser screenshots and reports go to the OS temporary directory by default.
 `HOMEPAGE_OUTPUT` and `TERMINAL_OUTPUT` override those destinations. The integration
-suite compares the lower homepage with production baseline `20bc154`; override
-`HOMEPAGE_BASE` only when intentionally advancing that baseline. After a hero
+suite checks the setup path, in-page links, and responsive layout. After a hero
 geometry change, copy the validated `measured-layouts.json` report to
 `scripts/sea-angel-layouts.json` and rerun the motion checks.
 

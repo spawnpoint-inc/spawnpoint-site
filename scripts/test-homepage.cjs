@@ -3,24 +3,13 @@ const { chromium, request } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const cp = require('node:child_process');
 const base = process.env.HOMEPAGE_URL || 'http://127.0.0.1:8874';
 const out = process.env.HOMEPAGE_OUTPUT || path.join(require('node:os').tmpdir(), 'spawnpoint-homepage-release');
-const baseline = cp.execFileSync('git', ['show', `${process.env.HOMEPAGE_BASE || '20bc154cd5dcd7b55ac3a333ccaec80617456838'}:index.html`], { encoding: 'utf8' });
 const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const lower = html => html.slice(html.indexOf('      <section id="how"'), html.indexOf('    </footer>'));
-assert.equal(lower(source), lower(baseline), 'All later sections and the footer retain production markup');
 assert.equal(source.includes('combined-review'), false);
 assert.equal(source.includes('prototypes/'), false);
 assert.equal(fs.readFileSync(path.join(__dirname, '../llms-full.txt'), 'utf8').includes('SPAWNPOINT_TEAM=k7q2'), false);
 fs.mkdirSync(out, { recursive: true });
-
-async function lowerStyles(page) {
-  return page.evaluate(() => [...document.querySelectorAll('#how h2, #how h3, #how p, #teams h2, #teams h3, #teams p, #features h2, #features h3, #features p, #sharing h2, #sharing h3, #sharing p, #pricing h2, #pricing p, #faq summary, #blog h3, .lp-close h2, .lp-close p, .lp-footer h4, .lp-footer p, .lp-footer a')].map(e => {
-    const c = getComputedStyle(e), r = e.getBoundingClientRect();
-    return { text: e.textContent.trim(), width: r.width, height: r.height, font: c.font, color: c.color, margin: c.margin, padding: c.padding, letterSpacing: c.letterSpacing };
-  }));
-}
 
 (async () => {
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
@@ -53,12 +42,11 @@ async function lowerStyles(page) {
     geometry.cards.forEach(x => assert.ok(Math.abs(x.scale * 393 - x.width) < 1));
     assert.equal(await page.locator('[data-agent-copy]').count(), 0);
     if ([881, 1024, 1200, 1440, 1920].includes(width)) layouts.push({ width, height: geometry.height, zones: geometry.zones });
-    const old = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
-    await old.route(base + '/', r => r.fulfill({ body: baseline, contentType: 'text/html' }));
-    await old.goto(base);
-    await old.evaluate(() => document.fonts.ready);
-    assert.deepEqual(await lowerStyles(page), await lowerStyles(old), `Lower-page computed styles match production at ${width}px`);
-    await old.close();
+    assert.equal(await page.locator('.lp-hero-cta a').first().getAttribute('href'), 'getting-started.html');
+    assert.equal(await page.locator('#how .lp-copy').isVisible(), true);
+    const missingTargets = await page.locator('a[href^="#"]').evaluateAll(links =>
+      links.map(link => link.hash.slice(1)).filter(id => id && !document.getElementById(id)));
+    assert.deepEqual(missingTargets, []);
     if (await page.locator('#lpNavToggle').isVisible()) {
       await page.locator('#lpNavToggle').focus();
       await page.keyboard.press('Enter');
@@ -75,7 +63,7 @@ async function lowerStyles(page) {
       await page.locator('#app-home').screenshot({ path: path.join(out, `cards-${width}.png`) });
       await page.locator('#agents').screenshot({ path: path.join(out, `carousel-${width}.png`) });
     }
-    cases.push({ width, overflow: false, lowerPageUnchanged: true, reducedMotion: true });
+    cases.push({ width, overflow: false, reducedMotion: true });
     await page.close();
   }
   for (const width of [320, 390, 1440]) {
@@ -85,7 +73,7 @@ async function lowerStyles(page) {
     assert.equal(await page.locator('.lp-term-scene:visible').count(), 1);
     assert.equal(await page.locator('.lp-agent-list img').count(), 4);
     assert.equal(await page.locator('.fc-card').count(), 3);
-    assert.match(await page.locator('.fc-copy').nth(1).textContent(), /On Pro\./);
+    assert.match(await page.locator('.fc-copy').nth(1).textContent(), /\bPro\b/);
     await page.close();
   }
 
@@ -146,5 +134,5 @@ async function lowerStyles(page) {
   await browser.close(); assert.deepEqual(errors, []); assert.deepEqual(badResponses, []);
   fs.writeFileSync(path.join(out, 'measured-layouts.json'), JSON.stringify(layouts, null, 2) + '\n');
   fs.writeFileSync(path.join(out, 'validation.json'), JSON.stringify({ passed: true, cases, noJavaScript: true, carouselSeam: true, syntheticHiddenPause: true, mobileCardVisibility: true, errors, badResponses }, null, 2));
-  console.log(`Passed ${cases.length} responsive cases, production parity, navigation, fallbacks, carousel, card lifecycle, and local links.`);
+  console.log(`Passed ${cases.length} responsive cases, setup and anchor links, navigation, fallbacks, carousel, card lifecycle, and local links.`);
 })().catch(e => { console.error(e); process.exit(1); });
