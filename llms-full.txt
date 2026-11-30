@@ -664,8 +664,6 @@ Try “Deploy my sales dashboard on spawnpoint.” Update it tomorrow and the sa
 
 Invite a coworker by email. They enter a code from their inbox and use the app without creating a spawnpoint account.
 
-[Read the Kairos case study](https://getspawnpoint.com/blog/kairos-hackathon-in-a-day/)
-
 ## A home for the apps your team builds
 
 When someone builds a tool the whole team uses, put it in the team’s workspace.
@@ -696,9 +694,25 @@ Invite an email address or allow a company domain. Set an expiry for a review, o
 
 Admins can set an approved model list for built-in AI. Chat and embedding requests require ZDR endpoints. OpenRouter may retain content flagged by its abuse screening. [How we handle your data](https://getspawnpoint.com/security.html)
 
-## Your first app is free
+## Plans
 
-Free includes one live app you can share with up to 50 people. Pro is $100 a month for unlimited apps and up to two teams of ten.
+### Free
+
+$0
+
+One live app, shared with up to 50 people.
+
+### Pro
+
+$100/ month
+
+Unlimited apps and up to two teams of ten.
+
+### Business
+
+Custom
+
+Work with a spawnpoint engineer to build your company’s first apps.
 
 [Compare plans](https://getspawnpoint.com/pricing.html) [Common questions](https://getspawnpoint.com/faq.html)
 
