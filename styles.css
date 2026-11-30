@@ -4527,3 +4527,23 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.lp-bands #how {
+  background-color: var(--neutral-2);
+  background-image: radial-gradient(ellipse at top right, var(--neutral-3), transparent 65%);
+}
+.lp-bands #app-home {
+  background-color: var(--brand-dark);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in srgb, var(--brand-dark) 83%, var(--brand-blue));
+  }
+  background-image: radial-gradient(var(--neutral-10-transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.lp-bands #pricing {
+  background-color: var(--brand-dark);
+  background-image: linear-gradient(135deg, var(--brand-dark), var(--brand-dark) 80%);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-image: linear-gradient(135deg, color-mix(in srgb, var(--brand-dark) 80%, var(--color-1)), var(--brand-dark) 80%);
+  }
+}
