@@ -295,7 +295,7 @@ The answers teams ask for before moving real work (https://getspawnpoint.com/how
   or a team admin restores. No tool restores one: `get_project`'s
   `database.backups.restore_url` is the page. A removed database is restorable for 7
   days from the console; restore to a point in time between two nights is not
-  available. No account-to-account transfer yet: export, redeploy, restore.
+  available. To move an app and its database to a client’s account, use the console’s Hand over action or draft an offer with `transfer_project`. The client accepts in their console.
 - Spawnpoint sends chat and embedding requests through OpenRouter. Every request requires a zero data retention endpoint on the model’s approved provider list and denies provider data collection. Spawnpoint records the project, model, token counts, cost and time. OpenRouter may retain content its abuse screening flags.
 - A team admin chooses which open models the team's apps can call through spawnpoint.
   Calls to any other model are refused, and every call is recorded with the model that
