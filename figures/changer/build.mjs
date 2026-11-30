@@ -407,9 +407,9 @@ const svg = k.figureSvg({
 });
 
 const markup = `<div class="iso-plate chg-plate">
-<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 1</span><span class="iso-plate-corner" data-corner="title">Deploy again</span></div>
+<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Demo</span><span class="iso-plate-corner" data-corner="title">Deploy again</span></div>
 <div class="chg-stage" tabindex="0" role="group" aria-label="Changer: press Enter to deploy a new version, or F to deploy a broken one">${svg}</div>
-<div class="chg-bar"><div class="chg-actions"><button type="button" class="chg-btn" data-act="ok">Deploy</button><button type="button" class="chg-btn" data-act="fail">Deploy a broken one</button></div><span class="chg-readout" data-readout>v3 live · same link</span></div>
+<div class="chg-bar"><div class="chg-actions"><button type="button" class="chg-btn" data-act="ok">Deploy</button><button type="button" class="chg-btn" data-act="fail">Test rollback</button></div><span class="chg-readout" data-readout>v3 live · same link</span></div>
 <span class="chg-say" aria-live="polite"></span>
 </div>`;
 
@@ -520,7 +520,7 @@ function plan(ok) {
     seq.push({ t: 1.15, to: { x: home }, set: () => { S.stop = 1 - S.stop; S.live = old; } });
     seq.push({ t: 0.45, to: { lift: 0 } });
     seq.push({ t: 0.9, to: { lamp: 1 } });
-    seq.push({ set: () => { S.text = "v" + v + " failed · v" + oldV + " back"; announce("v" + v + " failed to start, v" + oldV + " is back at the same link"); } });
+    seq.push({ set: () => { S.text = "v" + v + " rolled back · v" + oldV + " live"; announce("v" + v + " failed to start, v" + oldV + " is back at the same link"); } });
     seq.push({ wait: 0.5 });
     seq.push({ t: 1.0, to: { ["bay." + incoming + ".z"]: D.arrive, ["bay." + incoming + ".a"]: 0 }, curve: "rise" });
     seq.push({ set: () => { S.bay[incoming].v = 0; } });
@@ -566,28 +566,26 @@ function finishNow() {
   }
 }
 
-let clock = 0, last = 0, frame = 0, visible = false, touring = !still.matches, tourAt = 1.4, tourNext = true, quiet = 0;
+let clock = 0, last = 0, frame = 0, visible = false, touring = !still.matches, tourAt = 1.4;
 function busy() { return Boolean(step || steps.length); }
 function deploy(ok, byHand) {
   if (busy()) return;
-  if (byHand) { touring = false; clearTimeout(quiet); }
+  if (byHand) touring = false;
   steps = plan(ok);
   if (still.matches) { finishNow(); draw(); settle(); return; }
   run();
 }
 function settle() {
   buttons.forEach((b) => b.setAttribute("aria-disabled", busy() ? "true" : "false"));
-  if (!busy() && !touring && !still.matches) { clearTimeout(quiet); quiet = setTimeout(() => { touring = true; tourAt = clock + 1.4; run(); }, 6000); }
 }
 function tick(now) {
   const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
   last = now;
   clock += dt;
-  if (touring && !busy() && clock >= tourAt) { steps = plan(tourNext); tourNext = !tourNext; }
+  if (touring && !busy() && clock >= tourAt) { steps = plan(true); touring = false; }
   const moving = advance(clock);
   draw();
   buttons.forEach((b) => b.setAttribute("aria-disabled", busy() ? "true" : "false"));
-  if (!moving && touring && !busy() && tourAt <= clock) tourAt = clock + 2.4;
   if (!moving) settle();
   frame = visible && (moving || touring) ? requestAnimationFrame(tick) : 0;
 }
