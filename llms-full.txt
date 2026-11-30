@@ -632,7 +632,7 @@ Every page below is the same content as the HTML page at its source URL, convert
 
 # The launchpad for your AI-enabled business.
 
-Ask your coding agent to put your app online. spawnpoint hosts it and gives you a private link to share with a coworker or client.
+Ask your coding agent to put your app online and share a private link. Need AI in your app? Our built-in models use zero data retention (ZDR) endpoints.
 
 [Connect your agent](https://getspawnpoint.com/getting-started.html) [See how it works]
 
@@ -657,7 +657,7 @@ Paste this into your coding agent, then sign in when it asks.
 
 ### Ask it to put your app online
 
-Try “Deploy my sales dashboard on spawnpoint.” Your agent gives you a link. Ask for an update tomorrow and that same link opens the new version.
+Try “Deploy my sales dashboard on spawnpoint.” Update it tomorrow and the same link opens the new version. Records in its managed database and files in its storage bucket stay put.
 3.
 
 ### Choose who can open it
@@ -682,19 +682,19 @@ On Pro, connect a domain once. Each team app gets an address like tracker.apps.a
 
 Publish a skill or an MCP server to the workspace. One install command adds it to a teammate’s agent.
 
-## Who can open the link?
+## Control who sees your app and its data
 
 ### Just you or your team
 
-Personal apps start private to you. Team apps start private to the members of that team.
+Personal apps start private to you. Team apps open for members. Make an app public when you want anyone with the link to use it.
 
 ### A client or a whole company
 
 Invite an email address or allow a company domain. Set an expiry for a review, or revoke access when the work is done.
 
-### Anyone with the link
+### Choose which AI models your team can use
 
-Make the app public when you’re ready. Visitors can open it without signing in.
+Admins can set an approved model list for built-in AI. Chat and embedding requests require ZDR endpoints. OpenRouter may retain content flagged by its abuse screening. [How we handle your data](https://getspawnpoint.com/security.html)
 
 ## Your first app is free
 

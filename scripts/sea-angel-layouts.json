@@ -1,7 +1,7 @@
 [
   {
     "width": 881,
-    "height": 654.21875,
+    "height": 678.21875,
     "zones": [
       {
         "kind": "heading",
@@ -15,21 +15,21 @@
         "left": 144.1875,
         "right": 736.8125,
         "top": 180.109375,
-        "bottom": 300.109375
+        "bottom": 324.109375
       },
       {
         "kind": "buttons",
         "left": 224.078125,
         "right": 656.90625,
-        "top": 252.15625,
-        "bottom": 370.15625
+        "top": 276.15625,
+        "bottom": 394.15625
       },
       {
         "kind": "terminal",
         "left": 56.5,
         "right": 824.5,
-        "top": 342.171875,
-        "bottom": 630.171875
+        "top": 366.171875,
+        "bottom": 654.171875
       },
       {
         "kind": "nav",
