@@ -652,7 +652,7 @@ Illustrative agent session, with deployment timing shortened. An app has already
 
 Paste this into your coding agent, then sign in when it asks.
 
-`Install spawnpoint for yourself: https://getspawnpoint.com/install`
+`Install spawnpoint: https://getspawnpoint.com/install`
 2.
 
 ### Ask it to put your app online
@@ -664,7 +664,7 @@ Try “Deploy my sales dashboard on spawnpoint.” Update it tomorrow and the sa
 
 Invite a coworker by email. They enter a code from their inbox and use the app without creating a spawnpoint account.
 
-[How four teammates put Kairos online in a day](https://getspawnpoint.com/blog/kairos-hackathon-in-a-day/)
+[Read the Kairos case study](https://getspawnpoint.com/blog/kairos-hackathon-in-a-day/)
 
 ## A home for the apps your team builds
 
