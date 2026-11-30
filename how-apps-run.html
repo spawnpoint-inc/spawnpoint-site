@@ -145,7 +145,8 @@
       <p>The protect switch in the console stops agents from terminating a project or removing its database or storage until you turn it off.</p>
 
       <h2>Moving an app to another account</h2>
-      <p>A personal app can move into your team. An app cannot yet move from one account to another, for example to a client's own account. To move one, export its database with <code>pg_dump</code>, copy its stored files, deploy the same code under the other account, restore the dump into the new app's database, and point any custom domain at the new app. An agent can do each step.</p>
+      <p>A personal app can move into your team. To give an app to a client, open its project page, choose <b>Hand over this app</b>, and enter their email. Your agent can also draft the offer for you to confirm. The client has seven days to accept in their console. The app keeps its spawnpoint link, database, and stored files.</p>
+      <p>Before confirming, review the app’s settings. API keys you supplied move with the app. A link on the sending team’s domain forwards for 30 days. The new owner has 14 days to verify any custom domain you include.</p>
 
       <h2>AI on open models</h2>
       <p>Spawnpoint sends chat and embedding requests through OpenRouter. Every request requires a zero data retention endpoint on the model’s approved provider list and denies provider data collection. Spawnpoint records the project, model, token counts, cost and time. OpenRouter may retain content its abuse screening flags.</p>
