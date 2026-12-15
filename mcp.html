@@ -61,14 +61,14 @@
     <meta property="og:title" content="MCP server · spawnpoint docs" />
     <meta property="og:description" content="spawnpoint's MCP server: a Streamable HTTP endpoint your coding agent uses to deploy apps, read logs, share projects, and tear them down." />
     <meta property="og:url" content="https://getspawnpoint.com/mcp.html" />
-    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=9" />
+    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=10" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="spawnpoint: the launchpad for your AI-enabled business" />
+    <meta property="og:image:alt" content="Deploy apps from your coding agent | spawnpoint" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MCP server · spawnpoint docs" />
     <meta name="twitter:description" content="spawnpoint's MCP server: a Streamable HTTP endpoint your coding agent uses to deploy apps, read logs, share projects, and tear them down." />
-    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=9" />
+    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=10" />
     <meta name="theme-color" content="#171717" />
   </head>
   <body>
@@ -132,9 +132,9 @@
 
       <div class="snippet cmdline"><code id="install-cmd">curl -fsSL https://getspawnpoint.com/install | bash</code><button class="btn btn-secondary btn-sm" type="button" data-copy="install-cmd">Copy</button></div>
 
-      <p>It detects Claude Code, Codex CLI, Cursor, opencode, GitHub Copilot CLI, VS Code
+      <p>It detects Claude Code, Codex CLI, Grok Build, opencode, GitHub Copilot CLI, VS Code
       Copilot, jcode, DeepSeek Harness, and Antigravity, and sets up each one it finds. Limit it to one with
-      <code>SPAWNPOINT_AGENT=claude|codex|cursor|opencode|copilot|vscode|jcode|dsh|antigravity</code> (comma-separated for several). Point it at a local dev server with
+      <code>SPAWNPOINT_AGENT=claude|codex|grok|opencode|copilot|vscode|jcode|dsh|antigravity</code> (comma-separated for several). Point it at a local dev server with
       <code>SPAWNPOINT_URL=http://localhost:8080</code>.</p>
 
       <p>Then sign in once, in the browser, for each agent. Find yours below.</p>
@@ -147,13 +147,15 @@
       </ol>
       <p>Then say <b>"deploy this"</b> and you get a link back.</p>
 
-      <h3 id="cursor">Cursor</h3>
+      <h3 id="grok-build">Grok Build</h3>
       <ol>
-        <li>Run the installer: <div class="snippet cmdline"><code>curl -fsSL https://getspawnpoint.com/install | bash</code></div> It writes Cursor's MCP config for you.</li>
-        <li>Run <code>cursor-agent mcp login spawnpoint</code>, or open Cursor's MCP settings and approve spawnpoint.</li>
+        <li>Run the installer above with the <code>grok</code> command available. It registers spawnpoint for your user. To connect only Grok Build by hand, run this command instead.
+          <div class="snippet cmdline"><code id="grok-command">grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp</code><button class="btn btn-secondary btn-sm" type="button" data-copy="grok-command">Copy</button></div>
+        </li>
+        <li>Restart Grok Build and ask it to list your spawnpoint projects. Approve the browser sign-in. You can check the connection with <code>grok mcp doctor spawnpoint</code>.</li>
+        <li>Open the app folder and ask Grok Build, “Deploy this app on spawnpoint. Keep it private and give me the link.”</li>
       </ol>
-      <p class="note">Do not write Cursor's MCP config by hand. The installer puts it in the right
-      place with the right endpoint, and hand-editing still leaves the browser sign-in to do.</p>
+      <p class="note">If the installer finds a different or disabled entry called <code>spawnpoint</code>, review it in <code>/mcps</code> before retrying.</p>
 
       <h3 id="codex">Codex CLI</h3>
       <ol>
@@ -697,7 +699,7 @@ get_project_logs({ "project_id": "proj_…", "kind": "runtime" })
     <footer class="footer">
       <div class="container"><div class="footer-inner">
         <div class="footer-bottom">
-          <span>© 2026 spawnpoint Inc. The launchpad for your AI-enabled business.</span>
+          <span>© 2026 spawnpoint Inc. Deploy apps from your coding agent.</span>
           <nav><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="getting-started.html">Docs</a><a href="security.html">Security</a><a href="status.html">Status</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@getspawnpoint.com">Contact</a><a href="llms.txt">llms.txt</a></nav>
         </div>
       </div></div>

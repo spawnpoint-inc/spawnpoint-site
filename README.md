@@ -1,6 +1,6 @@
 # spawnpoint-site
 
-The public site for **spawnpoint**, the launchpad for your AI-enabled business. Static
+The public site for **spawnpoint**, hosting for apps deployed from coding agents. Static
 HTML/CSS/JS, no build step, served by **GitHub Pages**.
 
 ## Live

@@ -192,17 +192,18 @@ try {
   # ------------------------------------------------------------------------
   Case 'every agent, fresh machine'
   New-Machine
-  foreach ($a in 'claude', 'codex', 'opencode', 'copilot', 'npx', 'agy') { Stub $Bin $a }
+  foreach ($a in 'claude', 'codex', 'grok', 'opencode', 'copilot', 'npx', 'agy') { Stub $Bin $a }
   Mk (P $Home_ '.cursor'); Mk (P $AppData 'Code' 'User'); Mk (P $Home_ '.jcode'); Mk (P $Home_ '.dsh')
   $o = Install
   Check ($Code -eq 0) "exits 0 (got $Code)"
-  Check ($o.Contains('All set (wired: claude codex cursor opencode copilot vscode jcode dsh antigravity)')) 'wires all nine agents'
+  Check ($o.Contains('All set (wired: claude codex grok cursor opencode copilot vscode jcode dsh antigravity)')) 'wires all ten agents'
   Check ((Servers 'claude')['spawnpoint'] -eq $MCP) 'Claude Code has spawnpoint at the URL'
   Check ((Json (P $State 'claude.json')).plugins -contains 'spawnpoint@spawnpoint') 'the plugin is installed'
   $set = Json (P $Home_ '.claude' 'settings.json')
   Check ($set.extraKnownMarketplaces.spawnpoint.autoUpdate -eq $true -and $set.extraKnownMarketplaces.spawnpoint.source.repo -eq 'spawnpoint-inc/spawnpoint-plugin') 'plugin auto-update is on'
   Check (-not (Calls).Contains('WindowsApps')) 'the WindowsApps claude (the app launcher) is never run'
   Check ((Servers 'codex')['spawnpoint'] -eq $MCP) 'Codex has spawnpoint'
+  Check ((Servers 'grok')['spawnpoint'] -eq $MCP -and $o.Contains('restart Grok Build')) 'Grok Build has spawnpoint and sign-in instructions'
   Check ((Servers 'opencode')['spawnpoint'] -eq $MCP) 'opencode has spawnpoint'
   Check ((Servers 'copilot')['spawnpoint'] -eq $MCP) 'Copilot CLI has spawnpoint (over --transport http)'
   Check ((Servers 'agy')['spawnpoint'] -eq $MCP) 'Antigravity got it through agy mcp add'
@@ -236,6 +237,17 @@ try {
   Check ((Count (Get-Content -Raw (P $Home_ '.gemini' 'GEMINI.md')) '<!-- >>> spawnpoint') -eq 1) 'one Antigravity rule'
 
   # ------------------------------------------------------------------------
+  Case 'Grok Build preserves existing servers'
+  $grokCmd = if ($OnWindows) { 'grok.cmd' } else { 'grok' }
+  Check ((Count (Calls) "$grokCmd mcp add") -eq 1) 'second run did not write again'
+  $st = Json (P $State 'grok.json')
+  $st.servers.spawnpoint = 'https://other.example/mcp'
+  Put-File (P $State 'grok.json') ($st | ConvertTo-Json -Depth 5)
+  $o = Install @{ SPAWNPOINT_AGENT = 'grok' }
+  Check ($Code -eq 1 -and (Servers 'grok')['spawnpoint'] -eq 'https://other.example/mcp') 'a namesake is left alone'
+  $st.servers.spawnpoint = $MCP
+  Put-File (P $State 'grok.json') ($st | ConvertTo-Json -Depth 5)
+
   Case 'a stale URL is re-pointed'
   $st = Json (P $State 'claude.json'); $st.servers.spawnpoint = 'https://old.example/mcp'
   [IO.File]::WriteAllText((P $State 'claude.json'), ($st | ConvertTo-Json -Depth 5))
@@ -401,11 +413,11 @@ try {
   Case 'a caller in strict mode'
   New-Machine
   $script:Pre = 'Set-StrictMode -Version Latest; '
-  foreach ($a in 'claude', 'codex', 'opencode', 'copilot', 'npx', 'agy') { Stub $Bin $a }
+  foreach ($a in 'claude', 'codex', 'grok', 'opencode', 'copilot', 'npx', 'agy') { Stub $Bin $a }
   Mk (P $Home_ '.cursor'); Mk (P $AppData 'Code' 'User'); Mk (P $Home_ '.jcode'); Mk (P $Home_ '.dsh')
   $o = Install
   Check ($Code -eq 0) "exits 0 (got $Code)"
-  Check ($o.Contains('All set (wired: claude codex cursor opencode copilot vscode jcode dsh antigravity)')) 'wires all nine agents'
+  Check ($o.Contains('All set (wired: claude codex grok cursor opencode copilot vscode jcode dsh antigravity)')) 'wires all ten agents'
   Check (-not $o.Contains('cannot be found') -and -not $o.Contains('has not been set')) 'no strict-mode error'
 
   Case "a caller's parameter defaults do not reach the installer"

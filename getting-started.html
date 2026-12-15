@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Getting started · spawnpoint docs</title>
+    <title>Deploy your first app · spawnpoint docs</title>
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <meta name="description" content="Put your first app online: ask your agent to install spawnpoint, sign in once in the browser, then tell it to deploy. Claude Code, Codex, Cursor, Antigravity, Copilot, and more." />
+    <meta name="description" content="Deploy an app from Claude Code, Codex, or Grok Build. Invite clients by email, send a private link, and keep the same address when you deploy updates." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Stack+Sans+Headline:wght@500&display=swap" rel="stylesheet" />
@@ -58,17 +58,17 @@
     <!-- Open Graph / Discord / Twitter link preview -->
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="spawnpoint" />
-    <meta property="og:title" content="Getting started · spawnpoint docs" />
-    <meta property="og:description" content="Put your first app online: ask your agent to install spawnpoint, sign in once in the browser, then tell it to deploy. Claude Code, Codex, Cursor, Antigravity, Copilot, and more." />
+    <meta property="og:title" content="Deploy your first app · spawnpoint docs" />
+    <meta property="og:description" content="Deploy an app from Claude Code, Codex, or Grok Build. Invite clients by email, send a private link, and keep the same address when you deploy updates." />
     <meta property="og:url" content="https://getspawnpoint.com/getting-started.html" />
-    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=9" />
+    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=10" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="spawnpoint: the launchpad for your AI-enabled business" />
+    <meta property="og:image:alt" content="Deploy apps from your coding agent | spawnpoint" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Getting started · spawnpoint docs" />
-    <meta name="twitter:description" content="Put your first app online: ask your agent to install spawnpoint, sign in once in the browser, then tell it to deploy. Claude Code, Codex, Cursor, Antigravity, Copilot, and more." />
-    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=9" />
+    <meta name="twitter:title" content="Deploy your first app · spawnpoint docs" />
+    <meta name="twitter:description" content="Deploy an app from Claude Code, Codex, or Grok Build. Invite clients by email, send a private link, and keep the same address when you deploy updates." />
+    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=10" />
     <meta name="theme-color" content="#171717" />
   </head>
   <body>
@@ -107,13 +107,10 @@
     <main class="doc">
       <div><a class="btn btn-secondary btn-sm blog-back" href="./">← Back to home</a></div>
       <span class="eyebrow">Docs</span>
-      <h1>Getting started</h1>
-      <p class="lead">spawnpoint puts the small apps your agent builds online and gives you a private link you can share. To set it up, you ask your coding agent to install it: Claude Code, Codex, Cursor, Antigravity, opencode, GitHub Copilot, and <a class="link" href="agents.html">more</a>. After that, you ask your agent to deploy.</p>
+      <h1>Deploy your first app</h1>
+      <p class="lead">Start with a working app in Claude Code, Codex, <a class="link" href="agents.html#grok-build">Grok Build</a>, or <a class="link" href="agents.html">another supported agent</a>. Open its project folder. Your first personal deployment gives you a link only you can open.</p>
 
-      <h2>The idea</h2>
-      <p>Agents are good at building small apps for one job: a dashboard, a tracker, a quick internal tool. Putting the app online and sharing it is usually harder. With spawnpoint, you ask your agent to do both.</p>
-
-      <h2>Three steps</h2>
+      <h2>Connect and deploy</h2>
       <ol class="steps">
         <li><b>Ask your agent to install spawnpoint.</b> Send it this message:
           <div class="snippet cmdline prompt"><code id="install-prompt">Install spawnpoint for yourself: https://getspawnpoint.com/install</code><button class="btn btn-secondary btn-sm" type="button" data-copy="install-prompt">Copy</button></div>
@@ -126,19 +123,23 @@
           <ul>
             <li><b>Claude Code</b>: restart it, run <code>/mcp</code>, pick <b>spawnpoint</b>, choose <b>Authenticate</b>.</li>
             <li><b>Codex</b>: run <code>codex mcp login spawnpoint</code>.</li>
-            <li><b>Cursor</b>: run <code>cursor-agent mcp login spawnpoint</code>, or approve spawnpoint in the IDE's MCP settings.</li>
+            <li><b>Grok Build</b> users can restart the agent and ask it to list their spawnpoint projects. Approve the sign-in in your browser. <a class="link" href="agents.html#grok-build">Setup details</a></li>
             <li><b>opencode</b>: run <code>opencode mcp auth spawnpoint</code>.</li>
             <li><b>GitHub Copilot</b> (CLI or VS Code): use any spawnpoint tool once and approve the sign-in prompt.</li>
             <li>Other agents: see <a class="link" href="agents.html">Supported agents</a>.</li>
           </ul>
           <p class="note"><b>In the Claude desktop app</b>, send the same message in the <b>Code</b> tab, then click <b>Authenticate</b> in the browser. In a chat with no terminal, add spawnpoint by hand: <b>Settings &rarr; Connectors &rarr; Add custom connector</b>, paste <code>https://app.getspawnpoint.com/mcp</code>.</p>
         </li>
-        <li><b>Say "deploy."</b> Your agent builds the app and puts it online, and a live link appears in your console.</li>
+        <li><b>Deploy the app.</b> Send this in the project you want to deploy.
+          <div class="snippet cmdline prompt"><code id="deploy-prompt">Deploy this app on spawnpoint. Keep it private and give me the link.</code><button class="btn btn-secondary btn-sm" type="button" data-copy="deploy-prompt">Copy</button></div>
+          Open the link and try the main task, such as filtering the dashboard. You can also find it in <a class="link" href="https://app.getspawnpoint.com/console">Projects</a>.
+        </li>
       </ol>
 
-      <h2>Deploying</h2>
-      <p>After the one-time setup, you ask your agent to deploy:</p>
-      <pre><code>"deploy"   live at https://….spwt.app</code></pre>
+      <h2>Deploy an update</h2>
+      <p>After editing the app, ask your agent to update the existing project. For example, “Add a date filter and redeploy to the same spawnpoint project.” Reload the original link to see the change. The project keeps its managed database and files in its storage bucket.</p>
+
+      <h2>What you can deploy</h2>
       <p>Your agent handles the rest through the <code>deploy_project</code> tool. Four runtimes: <b>static</b> (any directory of files, including a built frontend), <b>node</b>, <b>python</b>, and <b>docker</b>. Your app listens on port 8080.</p>
       <p class="note">Server-rendered Node frameworks work too: a build script in <code>package.json</code> runs on deploy, and its start script starts the app. A <code>Dockerfile</code> at the project root deploys as <b>docker</b>: the machine builds and runs it, so compiled languages work inside a container. Not supported: pushing prebuilt images, or binaries outside a container.</p>
 
@@ -179,7 +180,7 @@
     <footer class="footer">
       <div class="container"><div class="footer-inner">
         <div class="footer-bottom">
-          <span>© 2026 spawnpoint Inc. The launchpad for your AI-enabled business.</span>
+          <span>© 2026 spawnpoint Inc. Deploy apps from your coding agent.</span>
           <nav><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="getting-started.html">Docs</a><a href="security.html">Security</a><a href="status.html">Status</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@getspawnpoint.com">Contact</a><a href="llms.txt">llms.txt</a></nav>
         </div>
       </div></div>

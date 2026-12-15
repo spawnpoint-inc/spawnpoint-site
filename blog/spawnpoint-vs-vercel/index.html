@@ -21,14 +21,14 @@
     <meta property="og:title" content="spawnpoint vs Vercel for the apps your team builds with AI · spawnpoint" />
     <meta property="og:description" content="Vercel suits engineers shipping a product to the public. spawnpoint suits the small apps people across a company build with a coding agent and share with coworkers, who open them with an email code and no account." />
     <meta property="og:url" content="https://getspawnpoint.com/blog/spawnpoint-vs-vercel/" />
-    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=9" />
+    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=10" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="spawnpoint: the launchpad for your AI-enabled business" />
+    <meta property="og:image:alt" content="Deploy apps from your coding agent | spawnpoint" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="spawnpoint vs Vercel for the apps your team builds with AI · spawnpoint" />
     <meta name="twitter:description" content="Vercel suits engineers shipping a product to the public. spawnpoint suits the small apps people across a company build with a coding agent and share with coworkers, who open them with an email code and no account." />
-    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=9" />
+    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=10" />
     <meta name="theme-color" content="#171717" />
   </head>
   <body>
@@ -50,7 +50,6 @@
     </header>
 
     <main class="doc container blog">
-      
       <a class="btn btn-secondary btn-sm blog-back" href="/blog/">← All posts</a>
       <article class="post">
         <header class="post-head">
@@ -59,20 +58,17 @@
         </header>
         <div class="prose"><p>Use Vercel when engineers are shipping a website or a product to the public.
 Use spawnpoint when people across a company build small apps with Claude Code,
-Codex, or Cursor and share them with each other. On spawnpoint the people who
+Codex, or Grok Build and share them with each other. On spawnpoint the people who
 open an app need no account, and a team of 10 costs one $100 subscription.</p>
-<p>The biggest difference is who can open a private app. On Vercel's Pro plan you
-can require a sign-in on every deployment at no extra cost, and the people who
-get past it are Vercel users: members of your Vercel team (viewer seats are
-free), people you approve one at a time, or anyone holding a share link for
-that deployment. Vercel has no setting for everyone at a company's email
-domain. The closest is sign-in through your own identity provider, on its
-Enterprise plan. Its password option costs $20 a month per project and gives
-everyone the same password.</p>
-<p>On spawnpoint every app is private until you share it. You share it with an
-email address, or with everyone at a company's email domain, and each person
-opens it with a one-time code from their inbox. Nobody makes an account, you
-can take one person off at any time, and you can see who opened the app.</p>
+<p>For a private review, decide how the client should get in.
+<a href="https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan">Vercel Authentication</a>
+can protect production deployments on every plan. You can also send a
+<a href="https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/sharable-links">shareable link</a>
+that lets its holder open a protected deployment.</p>
+<p>A personal spawnpoint app starts private. Invite a client by email and
+they enter a code from their inbox. You can also allow everyone at a
+company domain. Deploy the next revision to the same address and
+revoke access when the review ends.</p>
 <p>The second difference is the price of a team. Vercel Pro is $20 a month and
 includes one person who deploys. Each other person who deploys adds $20 a
 month, and usage past the included credit is billed. Ten people who all build
@@ -82,12 +78,9 @@ each, the members don't pay, and nothing is billed by usage. Each app can have
 a database of up to 8 GiB, 50 GiB of file storage, and AI on open models, all
 in the plan. On Vercel, a database and AI models come from Marketplace
 providers or are billed by usage.</p>
-<p>The third difference is what an app can be. Each spawnpoint app runs on its own
-machine as an ordinary program, written in Python, JavaScript, or any other
-language, and it has a folder that keeps its files. An app that saves its data
-to a file, as many small apps do, works there as written. Vercel runs server
-code as functions, which keep no files between requests, so an app like that
-needs a separate database first.</p>
+<p>A static site on spawnpoint runs from storage. A server app runs on
+a machine and can use a managed database and file storage. Deploying
+a change to the same project keeps that database and stored files.</p>
 <p>Both work from a coding agent. Vercel's MCP server, the connection an agent
 uses to reach it, has been able to deploy since July 2026. spawnpoint's tools
 also cover what comes after the first deploy: sharing, the database, files,
@@ -128,13 +121,12 @@ visitors, and the next visit takes about half a minute to wake it. Pro includes
 <p>Prices are from each company's pricing page in October 2026.</p>
 </div>
       </article>
-      
     </main>
 
     <footer class="footer">
       <div class="container"><div class="footer-inner">
         <div class="footer-bottom">
-          <span>© 2026 spawnpoint Inc. The launchpad for your AI-enabled business.</span>
+          <span>© 2026 spawnpoint Inc. Deploy apps from your coding agent.</span>
           <nav><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a><a href="/getting-started.html">Docs</a><a href="/security.html">Security</a><a href="/status.html">Status</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/blog/feed.xml">RSS</a><a href="mailto:support@getspawnpoint.com">Contact</a><a href="/llms.txt">llms.txt</a></nav>
         </div>
       </div></div>

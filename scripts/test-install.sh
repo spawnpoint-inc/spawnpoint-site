@@ -58,6 +58,32 @@ run_install() {  # run_install [VAR=VALUE...]: output in $OUT, status in $CODE
 APP="Library/Application Support/Claude/claude-code"
 MCP="http://127.0.0.1:9/mcp"
 
+case_ "Grok Build registers a remote HTTP server once"
+new_machine
+cat >"$BIN/grok" <<'GROK'
+#!/bin/sh
+case "$*" in
+  "mcp list")
+    echo "  other: http://127.0.0.1:9/mcp"
+    if [ -f "$STATE/grok" ]; then echo "  spawnpoint: $(cat "$STATE/grok")"; fi ;;
+  "mcp add --transport http spawnpoint http://127.0.0.1:9/mcp")
+    echo added >>"$STATE/grok.add"
+    echo "$6" >"$STATE/grok" ;;
+  *) exit 2 ;;
+esac
+GROK
+chmod 755 "$BIN/grok"
+run_install SPAWNPOINT_AGENT=grok
+check "registered spawnpoint" [ "$CODE" -eq 0 ]
+check "uses the HTTP endpoint" grep -Fxq "$MCP" "$STATE/grok"
+check "prints the browser sign-in step" grep -q 'Grok Build:.*browser' <<<"$OUT"
+run_install SPAWNPOINT_AGENT=grok
+check "second run finds the existing server" grep -q 'MCP server already registered' <<<"$OUT"
+echo 'https://other.example/mcp (project)' >"$STATE/grok"
+run_install SPAWNPOINT_AGENT=grok
+check "never overwrites a project override" [ "$CODE" -eq 1 ]
+check "added only once" [ "$(cat "$STATE/grok.add")" = added ]
+
 case_ "the Claude app's runtime under a build id (Claude Code 2.1.321 and later)"
 new_machine
 stub_claude "$HOME/$APP/2.1.99/claude.app/Contents/MacOS/claude"
