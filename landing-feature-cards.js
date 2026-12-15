@@ -138,10 +138,13 @@
     };
     const renders = roots.map((root, i) => scene(root, i, motion));
     const ratios = [0, 0, 0], mobileTimes = [0, 0, 0];
+    // Keep animation frames on the old preference until the change handler
+    // can finish every card and stop the clock together.
+    let reducedMotion = reduce.matches;
     let entryRemaining = entryDelay;
     let elapsed = 0, last = 0, raf = 0, started = false, mobile = stacked.matches, active = -1;
     function draw() {
-      if (reduce.matches) renders.forEach((render, i) => render(durations[i]));
+      if (reducedMotion) renders.forEach((render, i) => render(durations[i]));
       else if (mobile) {
         // Keep each offscreen scene's last pose; only the visible one advances.
         if (active >= 0) renders[active](Math.min(mobileTimes[active] % (durations[active] + hold), durations[active]));
@@ -150,7 +153,7 @@
         renders.forEach((render, i) => render(t < starts[i] ? durations[i] : Math.min(t - starts[i], durations[i])));
       }
     }
-    function running() { return started && !reduce.matches && !document.hidden && (mobile ? active >= 0 : ratios.some(r => r > 0)); }
+    function running() { return started && !reducedMotion && !document.hidden && (mobile ? active >= 0 : ratios.some(r => r > 0)); }
     function tick(now) {
       raf = 0;
       if (!running()) { last = 0; return; }
@@ -187,8 +190,9 @@
     document.addEventListener('visibilitychange', update);
     window.addEventListener('pagehide', () => { cancelAnimationFrame(raf); raf = 0; last = 0; });
     window.addEventListener('pageshow', update);
-    reduce.addEventListener('change', () => {
-      if (reduce.matches) draw();
+    reduce.addEventListener('change', event => {
+      reducedMotion = event.matches;
+      if (reducedMotion) draw();
       else { elapsed = 0; mobileTimes.fill(0); entryRemaining = entryDelay; }
       update();
     });
