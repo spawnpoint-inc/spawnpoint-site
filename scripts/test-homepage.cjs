@@ -43,7 +43,11 @@ fs.mkdirSync(out, { recursive: true });
     assert.equal(await page.locator('[data-agent-copy]').count(), 0);
     if ([881, 1024, 1200, 1440, 1920].includes(width)) layouts.push({ width, height: geometry.height, zones: geometry.zones });
     assert.equal(await page.locator('.lp-hero-cta a').first().getAttribute('href'), 'getting-started.html');
-    assert.equal(await page.locator('#how .lp-copy').isVisible(), true);
+    for (const action of ['install', 'deploy']) {
+      assert.ok(await page.getByRole('button', { name: 'Copy the ' + action + ' message' }).isVisible());
+    }
+    assert.match(await page.locator('#hero-title').innerText(), /Deploy apps from your coding\s+agent/);
+    assert.equal(await page.locator('#agents .lp-agent-list .sr-only').filter({ hasText: /^Grok Build$/ }).count(), 1);
     const missingTargets = await page.locator('a[href^="#"]').evaluateAll(links =>
       links.map(link => link.hash.slice(1)).filter(id => id && !document.getElementById(id)));
     assert.deepEqual(missingTargets, []);

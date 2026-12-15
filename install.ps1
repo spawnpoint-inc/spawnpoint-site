@@ -1,6 +1,6 @@
 # spawnpoint installer for Windows: wires spawnpoint into every coding agent
 # on this machine (Claude Code or the Claude app, Codex (CLI or the ChatGPT
-# app), Cursor, opencode, GitHub Copilot CLI, VS Code Copilot, jcode,
+# app), Grok Build, Cursor, opencode, GitHub Copilot CLI, VS Code Copilot, jcode,
 # DeepSeek Harness, Antigravity). In PowerShell:
 #
 #   irm https://getspawnpoint.com/install.ps1 | iex
@@ -455,6 +455,32 @@ function Wire-Codex {
   return $true
 }
 
+# Match the named entry exactly. Leave disabled servers and overrides alone.
+function Wire-Grok {
+  Step 'Grok Build'
+  $exe = Find-Program 'grok' ''
+  if (-not $exe) { return $false }
+  try { $servers = & $exe mcp list 2>$null } catch { $servers = $null }
+  if ($LASTEXITCODE -ne 0 -or $null -eq $servers) {
+    Warn 'could not list Grok Build servers. Check grok mcp list before retrying.'
+    return $false
+  }
+  $entry = @($servers | Where-Object { $_ -cmatch '^\s*spawnpoint:' })
+  if ($entry.Count -eq 1 -and ($entry[0] -creplace '^\s*spawnpoint:\s*', '') -ceq $MCP) {
+    Ok 'MCP server already registered'
+  } elseif ($entry.Count) {
+    Warn 'Grok Build already lists a different or inactive spawnpoint entry. Review it in /mcps.'
+    return $false
+  } elseif (Run $exe @('mcp', 'add', '--transport', 'http', 'spawnpoint', $MCP)) {
+    Ok "MCP server registered ($MCP)"
+  } else {
+    Warn "could not register. Try grok mcp add --transport http spawnpoint $MCP"
+    return $false
+  }
+  AddStep "  Grok Build:   run $(Typed $exe 'grok') mcp login spawnpoint (approve in the browser), then restart Grok Build."
+  return $true
+}
+
 # ---- Cursor (IDE + cursor-agent share ~\.cursor\mcp.json) ------------------
 function Wire-Cursor {
   Step 'Cursor'
@@ -848,7 +874,7 @@ function Main {
   Put ' sp ' 'White' 'DarkRed'
   Put ' '
   Put "spawnpoint`n" 'White'
-  Put "       the launchpad for your AI-enabled business`n`n" 'DarkGray'
+  Put "       deploy apps from your coding agent`n`n" 'DarkGray'
 
   # The URL reaches cmd.exe twice: through npm's .cmd shims, which take
   # arguments unquoted unless they hold a space, and in the mcp-remote bridge
@@ -862,6 +888,7 @@ function Main {
   $found = New-Object System.Collections.ArrayList
   if (Find-Claude) { [void]$found.Add('claude') }
   if (Find-Codex) { [void]$found.Add('codex') }
+  if (Find-Program 'grok' '') { [void]$found.Add('grok') }
   if ((Find-Program 'cursor-agent' '') -or (Find-Program 'cursor' '') -or (Exists (J $UserHome '.cursor')) -or
       (Exists (LocalApp 'Programs', 'cursor', 'Cursor.exe'))) { [void]$found.Add('cursor') }
   if (Find-Program 'opencode' '') { [void]$found.Add('opencode') }
@@ -874,13 +901,13 @@ function Main {
       (Exists (LocalApp 'Programs', 'Antigravity', 'Antigravity.exe'))) { [void]$found.Add('antigravity') }
 
   if ($found.Count -eq 0) {
-    Die 'no supported agent found. Install Claude Code, Codex CLI, Cursor, opencode, GitHub Copilot, jcode, DeepSeek Harness, or Antigravity first.'
+    Die 'no supported agent found. Install Claude Code, Codex CLI, Grok Build, Cursor, opencode, GitHub Copilot, jcode, DeepSeek Harness, or Antigravity first.'
   }
 
   if ($TeamCode) { Fetch-Team }
 
   $wire = @{
-    claude = { Wire-Claude }; codex = { Wire-Codex }; cursor = { Wire-Cursor }; opencode = { Wire-Opencode }
+    claude = { Wire-Claude }; codex = { Wire-Codex }; grok = { Wire-Grok }; cursor = { Wire-Cursor }; opencode = { Wire-Opencode }
     copilot = { Wire-Copilot }; vscode = { Wire-Vscode }; jcode = { Wire-Jcode }; dsh = { Wire-Dsh }
     antigravity = { Wire-Antigravity }
   }

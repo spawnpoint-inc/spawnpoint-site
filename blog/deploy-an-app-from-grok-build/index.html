@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to deploy an app from Grok Build and share it with a client · spawnpoint</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Deploy a working app from Grok Build, check the private link, and send a client an updated dashboard at the same address." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Stack+Sans+Headline:wght@500&display=swap" rel="stylesheet" />
+    <link rel="alternate" type="application/rss+xml" href="/blog/feed.xml" title="spawnpoint blog" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Agent-readable site index (llms.txt)" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="canonical" href="https://getspawnpoint.com/blog/deploy-an-app-from-grok-build/" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="spawnpoint" />
+    <meta property="og:title" content="How to deploy an app from Grok Build and share it with a client · spawnpoint" />
+    <meta property="og:description" content="Deploy a working app from Grok Build, check the private link, and send a client an updated dashboard at the same address." />
+    <meta property="og:url" content="https://getspawnpoint.com/blog/deploy-an-app-from-grok-build/" />
+    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=10" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Deploy apps from your coding agent | spawnpoint" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to deploy an app from Grok Build and share it with a client · spawnpoint" />
+    <meta name="twitter:description" content="Deploy a working app from Grok Build, check the private link, and send a client an updated dashboard at the same address." />
+    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=10" />
+    <meta name="theme-color" content="#171717" />
+  </head>
+  <body>
+    <header class="nav" id="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/"><img class="brand-mark" src="/brand/mark.svg" alt="" /><img class="wordmark" src="/brand/wordmark.svg" alt="spawnpoint" /></a>
+        <ul class="nav-links">
+          <li class="nav-item"><a class="nav-trigger" href="/pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="nav-trigger" href="/getting-started.html">Docs</a></li>
+          <li class="nav-item"><a class="nav-trigger" href="/faq.html">FAQ</a></li>
+          <li class="nav-item"><a class="nav-trigger" href="/blog/" aria-current="page">Blog</a></li>
+        </ul>
+        <div class="nav-right">
+          <a class="btn btn-secondary btn-sm" href="https://app.getspawnpoint.com/console/team">Start a team</a>
+          <a class="btn btn-primary btn-sm" href="https://app.getspawnpoint.com/console">Sign in</a>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc container blog">
+      <a class="btn btn-secondary btn-sm blog-back" href="/blog/">← All posts</a>
+      <article class="post">
+        <header class="post-head">
+          <h1>How to deploy an app from Grok Build and share it with a client</h1>
+          <p class="post-meta"><time datetime="2026-12-15">December 15, 2026</time> · spawnpoint</p>
+        </header>
+        <div class="prose"><p>Open the folder for your app in Grok Build. Once you connect spawnpoint,
+you can ask Grok Build to deploy the app and give you a private link.
+Open it yourself before you invite anyone.</p>
+<p>Suppose you have a sales dashboard running on your laptop. Your client
+wants to filter sales by region during a review. Try the steps below
+with sample records first.</p>
+<h2 id="connect-grok-build-once">Connect Grok Build once</h2>
+<p>Send Grok Build this message.</p>
+<pre><code class="language-text">Install spawnpoint for yourself: https://getspawnpoint.com/install
+</code></pre>
+<p>The installer looks for the coding agents on your computer. If you only want
+to connect Grok Build, you can use its own command in a terminal instead.</p>
+<pre><code class="language-sh">grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp
+</code></pre>
+<p>Next, run this command in a terminal and approve the sign-in in your browser.</p>
+<pre><code class="language-sh">grok mcp login spawnpoint
+</code></pre>
+<p>Restart Grok Build and ask it to list your spawnpoint projects. An empty
+list is fine for a new account. If Grok Build cannot find spawnpoint,
+run <code>grok mcp doctor spawnpoint</code> and check the <a href="/agents.html#grok-build">connection steps</a>.</p>
+<h2 id="check-the-first-deployment">Check the first deployment</h2>
+<p>In the dashboard folder, ask Grok Build to run the app, check that it
+uses your sample records, and flag any credentials in the files it plans
+to deploy. Review what it found. When you are ready, send this message.</p>
+<pre><code class="language-text">Deploy this dashboard to my personal spawnpoint account. Keep it private and give me the link.
+</code></pre>
+<p>Open the link from <a href="https://app.getspawnpoint.com/console">Projects</a>.
+Try the region filter. Open the same link in a signed-out browser window
+to check that the app asks you to sign in.</p>
+<h2 id="invite-your-client-and-send-a-revision">Invite your client and send a revision</h2>
+<p>Ask Grok Build to invite the person reviewing the dashboard. Replace
+the example address with theirs before sending the request.</p>
+<pre><code class="language-text">Share this dashboard with sam@example.com and keep it private to invited viewers.
+</code></pre>
+<p>Your client opens the invitation and enters a code from their inbox.
+They can use the dashboard without a spawnpoint account.</p>
+<p>If they ask for a date filter, give Grok Build the change and tell
+it which project to update.</p>
+<pre><code class="language-text">Add a date filter alongside the region filter. Test both filters together,
+then redeploy the existing dashboard on spawnpoint. Keep its link and access settings.
+</code></pre>
+<p>Ask your client to refresh the original link. You can revoke their
+access after the review. If the client should own the app, use
+<a href="/faq.html">project handoff</a> to transfer it to their account.</p>
+<p><a href="/pricing.html">Free covers one live app</a>. A sleeping app can take a
+little time to wake up, so open the link before a scheduled review.</p>
+</div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><div class="footer-inner">
+        <div class="footer-bottom">
+          <span>© 2026 spawnpoint Inc. Deploy apps from your coding agent.</span>
+          <nav><a href="/pricing.html">Pricing</a><a href="/faq.html">FAQ</a><a href="/getting-started.html">Docs</a><a href="/security.html">Security</a><a href="/status.html">Status</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/blog/feed.xml">RSS</a><a href="mailto:support@getspawnpoint.com">Contact</a><a href="/llms.txt">llms.txt</a></nav>
+        </div>
+      </div></div>
+    </footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

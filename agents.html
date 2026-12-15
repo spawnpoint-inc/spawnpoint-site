@@ -7,7 +7,7 @@
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <meta name="description" content="Every coding agent spawnpoint supports and how each one connects: Claude Code, Codex CLI, Cursor, opencode, GitHub Copilot CLI, VS Code Copilot, jcode, DeepSeek Harness, Antigravity, and any other MCP client." />
+    <meta name="description" content="Every coding agent spawnpoint supports and how each one connects: Claude Code, Codex CLI, Grok Build, opencode, GitHub Copilot CLI, VS Code Copilot, jcode, DeepSeek Harness, Antigravity, and any other MCP client." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Stack+Sans+Headline:wght@500&display=swap" rel="stylesheet" />
@@ -59,16 +59,16 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="spawnpoint" />
     <meta property="og:title" content="Supported agents · spawnpoint docs" />
-    <meta property="og:description" content="Every coding agent spawnpoint supports and how each one connects: Claude Code, Codex CLI, Cursor, opencode, GitHub Copilot CLI, VS Code Copilot, jcode, DeepSeek Harness, Antigravity, and any other MCP client." />
+    <meta property="og:description" content="Every coding agent spawnpoint supports and how each one connects: Claude Code, Codex CLI, Grok Build, opencode, GitHub Copilot CLI, VS Code Copilot, jcode, DeepSeek Harness, Antigravity, and any other MCP client." />
     <meta property="og:url" content="https://getspawnpoint.com/agents.html" />
-    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=9" />
+    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=10" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="spawnpoint: the launchpad for your AI-enabled business" />
+    <meta property="og:image:alt" content="Deploy apps from your coding agent | spawnpoint" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Supported agents · spawnpoint docs" />
-    <meta name="twitter:description" content="Every coding agent spawnpoint supports and how each one connects: Claude Code, Codex CLI, Cursor, opencode, GitHub Copilot CLI, VS Code Copilot, jcode, DeepSeek Harness, Antigravity, and any other MCP client." />
-    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=9" />
+    <meta name="twitter:description" content="Every coding agent spawnpoint supports and how each one connects: Claude Code, Codex CLI, Grok Build, opencode, GitHub Copilot CLI, VS Code Copilot, jcode, DeepSeek Harness, Antigravity, and any other MCP client." />
+    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=10" />
     <meta name="theme-color" content="#171717" />
   </head>
   <body>
@@ -125,7 +125,7 @@
 
       <div class="snippet cmdline"><code id="install-cmd-windows">irm https://getspawnpoint.com/install.ps1 | iex</code><button class="btn btn-secondary btn-sm" type="button" data-copy="install-cmd-windows">Copy</button></div>
 
-      <p>Limit it to one agent with <code>SPAWNPOINT_AGENT=claude|codex|cursor|opencode|copilot|vscode|jcode|dsh|antigravity</code>.
+      <p>Limit it to one agent with <code>SPAWNPOINT_AGENT=claude|codex|grok|opencode|copilot|vscode|jcode|dsh|antigravity</code>.
       Then sign in once, in the browser, for the agent you use. The installer prints the step,
       and your agent passes it on. Find yours below.</p>
 
@@ -162,12 +162,16 @@
         <li>Run <code>codex mcp login spawnpoint</code> and approve in the browser.</li>
       </ol>
 
-      <h2 id="cursor">Cursor</h2>
+      <h2 id="grok-build">Grok Build</h2>
       <ol>
-        <li>Run the installer. It writes the spawnpoint entry into <code>~/.cursor/mcp.json</code> for you.</li>
-        <li>Run <code>cursor-agent mcp login spawnpoint</code>, or open Cursor's MCP settings and approve spawnpoint.</li>
+        <li>Run the installer above with the <code>grok</code> command available. It registers spawnpoint for your user. To connect only Grok Build by hand, run this command instead.
+          <div class="snippet cmdline"><code id="grok-command">grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp</code><button class="btn btn-secondary btn-sm" type="button" data-copy="grok-command">Copy</button></div>
+        </li>
+        <li>Run <code>grok mcp login spawnpoint</code> and approve the sign-in in your browser.</li>
+        <li>Restart Grok Build and ask it to list your spawnpoint projects. Check the connection with <code>grok mcp doctor spawnpoint</code>.</li>
+        <li>Open the app folder and ask Grok Build, “Deploy this app on spawnpoint. Keep it private and give me the link.”</li>
       </ol>
-      <p>Or skip the installer: <a class="btn btn-secondary btn-sm" href="cursor://anysphere.cursor-deeplink/mcp/install?name=spawnpoint&amp;config=eyJ1cmwiOiJodHRwczovL2FwcC5nZXRzcGF3bnBvaW50LmNvbS9tY3AifQ%3D%3D">Add to Cursor</a> adds spawnpoint in one click (Cursor asks to confirm), then approve the sign-in from Cursor's MCP settings.</p>
+      <p class="note">If the installer finds a different or disabled entry called <code>spawnpoint</code>, review it in <code>/mcps</code> before retrying. <a class="link" href="/blog/deploy-an-app-from-grok-build/">Follow a client dashboard from deploy to review</a>.</p>
 
       <h2 id="opencode">opencode</h2>
       <ol>
@@ -248,7 +252,7 @@
     <footer class="footer">
       <div class="container"><div class="footer-inner">
         <div class="footer-bottom">
-          <span>© 2026 spawnpoint Inc. The launchpad for your AI-enabled business.</span>
+          <span>© 2026 spawnpoint Inc. Deploy apps from your coding agent.</span>
           <nav><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="getting-started.html">Docs</a><a href="security.html">Security</a><a href="status.html">Status</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@getspawnpoint.com">Contact</a><a href="llms.txt">llms.txt</a></nav>
         </div>
       </div></div>

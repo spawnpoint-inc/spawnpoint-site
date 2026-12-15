@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # spawnpoint installer: wires spawnpoint into every coding agent on this
-# machine (Claude Code, Codex (CLI or the ChatGPT app), Cursor, opencode,
+# machine (Claude Code, Codex (CLI or the ChatGPT app), Grok Build, Cursor, opencode,
 # GitHub Copilot CLI, VS Code Copilot, jcode, DeepSeek Harness, Antigravity).
 #
 #   curl -fsSL https://getspawnpoint.com/install | bash
@@ -66,7 +66,7 @@ warn() { printf '  %s! %s%s\n' "$RED" "$1" "$RESET"; }
 die()  { printf '  %sx %s%s\n' "$RED" "$1" "$RESET" >&2; exit 1; }
 
 printf '\n  %s sp %s %sspawnpoint%s\n' "$SP_MARK" "$RESET" "$BOLD" "$RESET"
-printf "       %sthe launchpad for your AI-enabled business%s\n\n" "$DIM" "$RESET"
+printf "       %sdeploy apps from your coding agent%s\n\n" "$DIM" "$RESET"
 
 URL="${SPAWNPOINT_URL:-https://app.getspawnpoint.com}"
 AGENTS="${SPAWNPOINT_AGENT:-}"
@@ -269,6 +269,31 @@ wire_codex() {
     *) STEPS="$STEPS
   Codex:        in the ChatGPT app, open Codex and approve spawnpoint (sign-in opens in the browser)" ;;
   esac
+}
+
+# Grok Build lists one "name: URL" per line. Never replace a project
+# override, a disabled server, or a namesake with custom settings.
+wire_grok() {
+  step "Grok Build"
+  local servers current
+  if ! servers=$(grok mcp list 2>/dev/null); then
+    warn "could not list Grok Build servers. Check grok mcp list before retrying."
+    return 1
+  fi
+  current=$(printf '%s\n' "$servers" | sed -n 's/^[[:space:]]*spawnpoint:[[:space:]]*//p')
+  if [ "$current" = "$URL/mcp" ]; then
+    ok "MCP server already registered"
+  elif [ -n "$current" ]; then
+    warn "Grok Build already lists a different or inactive spawnpoint entry. Review it in /mcps."
+    return 1
+  elif grok mcp add --transport http spawnpoint "$URL/mcp" >/dev/null 2>&1; then
+    ok "MCP server registered ($URL/mcp)"
+  else
+    warn "could not register. Try grok mcp add --transport http spawnpoint $URL/mcp"
+    return 1
+  fi
+  STEPS="$STEPS
+  Grok Build:   run grok mcp login spawnpoint (approve in the browser), then restart Grok Build."
 }
 
 # ---- Cursor (IDE + cursor-agent share ~/.cursor/mcp.json) ------------------
@@ -738,6 +763,7 @@ FOUND=""
 # The CLI on PATH, or the desktop app's bundled runtime (find_claude covers both).
 find_claude >/dev/null 2>&1 && FOUND="$FOUND claude"
 { command -v codex >/dev/null 2>&1 || [ -x "$CODEX_APP_BIN" ]; } && FOUND="$FOUND codex"
+command -v grok >/dev/null 2>&1 && FOUND="$FOUND grok"
 { command -v cursor-agent >/dev/null 2>&1 || command -v cursor >/dev/null 2>&1 || [ -d "$HOME/.cursor" ]; } && FOUND="$FOUND cursor"
 command -v opencode >/dev/null 2>&1 && FOUND="$FOUND opencode"
 command -v copilot  >/dev/null 2>&1 && FOUND="$FOUND copilot"
@@ -748,7 +774,7 @@ command -v code     >/dev/null 2>&1 && FOUND="$FOUND vscode"
 # config directory, or the IDE itself (macOS installs it per user or system-wide).
 { command -v agy >/dev/null 2>&1 || [ -x "$HOME/.local/bin/agy" ] || [ -d "$HOME/.gemini/config" ] || command -v antigravity >/dev/null 2>&1 || [ -d "/Applications/Antigravity.app" ] || [ -d "$HOME/Applications/Antigravity.app" ]; } && FOUND="$FOUND antigravity"
 
-[ -n "$FOUND" ] || die "no supported agent found. Install Claude Code, Codex CLI, Cursor, opencode, GitHub Copilot, jcode, DeepSeek Harness, or Antigravity first."
+[ -n "$FOUND" ] || die "no supported agent found. Install Claude Code, Codex CLI, Grok Build, Cursor, opencode, GitHub Copilot, jcode, DeepSeek Harness, or Antigravity first."
 
 [ -z "$TEAM_CODE" ] || fetch_team
 

@@ -32,7 +32,15 @@ switch ($cmd) {
     if ($st.servers.ContainsKey($n)) { Write-Output "${n}:"; Write-Output "  Type: http"; Write-Output "  URL: $($st.servers[$n])"; exit 0 }
     [Console]::Error.WriteLine("No MCP server named $n"); exit 1
   }
-  'mcp list' { foreach ($k in $st.servers.Keys) { Write-Output "${k}: $($st.servers[$k]) (HTTP)" }; exit 0 }
+  'mcp list' {
+    if ($agent -eq 'grok') {
+      if (!$st.servers.Count) { Write-Output 'No MCP servers configured.' }
+      foreach ($k in $st.servers.Keys) { Write-Output "  ${k}: $($st.servers[$k])" }
+      exit 0
+    }
+    foreach ($k in $st.servers.Keys) { Write-Output "${k}: $($st.servers[$k]) (HTTP)" }
+    exit 0
+  }
   'mcp remove' { $st.servers.Remove($rest[2]); Save; exit 0 }
   'mcp add' {
     # Positional NAME and URL, or NAME and --url URL, flags with values skipped.
@@ -48,7 +56,7 @@ switch ($cmd) {
       }
     }
     if (-not $url) { $url = $pos[1] }
-    if ($agent -eq 'copilot' -and $transport -ne 'http') { [Console]::Error.WriteLine("stdio server needs a command"); exit 2 }
+    if (($agent -in 'copilot', 'grok') -and $transport -ne 'http') { [Console]::Error.WriteLine("stdio server needs a command"); exit 2 }
     $st.servers[$pos[0]] = $url; Save; exit 0
   }
   default { exit 0 }
