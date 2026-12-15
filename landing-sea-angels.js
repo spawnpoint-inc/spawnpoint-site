@@ -206,12 +206,6 @@
   new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; update(); }).observe(hero);
   wide.addEventListener("change", function () { start(); if (loaded && wide.matches) resize(); update(); });
   reduced.addEventListener("change", function () { if (loaded && wide.matches && reduced.matches) draw(1); update(); });
-  var nav = document.getElementById("lpNav");
-  if (nav) {
-    nav.classList.toggle("at-hero", hero.getBoundingClientRect().bottom > 72);
-    new IntersectionObserver(function (entries) { nav.classList.toggle("at-hero", entries[0].isIntersecting); },
-      { rootMargin: "-72px 0px 0px 0px" }).observe(hero);
-  }
   function ready() { pageReady = true; start(); }
   if (document.readyState === "complete") ready();
   else window.addEventListener("load", ready, { once: true });

@@ -629,9 +629,9 @@ Every page below is the same content as the HTML page at its source URL, convert
 
 <!-- https://getspawnpoint.com/ -->
 
-# Deploy apps from your coding agent.
+# Deploy with a prompt. Share with a link.
 
-Turn a local app into a private link for a client or teammate. When you deploy an update, the link stays the same.
+Ask your coding agent to put your app online. Clients and teammates can open the same private link to see each update.
 
 [Deploy your first app](https://getspawnpoint.com/getting-started.html) [See how it works]
 
@@ -681,17 +681,17 @@ On Pro, connect a domain once. Each team app gets an address like tracker.apps.a
 
 Publish a skill or an MCP server to the workspace. One install command adds it to a teammate’s agent.
 
-## Control who sees your app and its data
+## Choose who can use your app
 
-### Just you or your team
+### Private by default
 
 Personal apps start private to you. Team apps open for members. Make an app public when you want anyone with the link to use it.
 
-### A client or a whole company
+### Invite by email
 
 Invite an email address or allow a company domain. Set an expiry for a review, or revoke access when the work is done.
 
-### Choose which AI models your team can use
+### Set AI model access
 
 Admins can set an approved model list for built-in AI. Chat and embedding requests require ZDR endpoints. OpenRouter may retain content flagged by its abuse screening. [How we handle your data](https://getspawnpoint.com/security.html)
 

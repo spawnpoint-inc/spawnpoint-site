@@ -874,7 +874,7 @@ function Main {
   Put ' sp ' 'White' 'DarkRed'
   Put ' '
   Put "spawnpoint`n" 'White'
-  Put "       deploy apps from your coding agent`n`n" 'DarkGray'
+  Put "       deploy with a prompt. share with a link.`n`n" 'DarkGray'
 
   # The URL reaches cmd.exe twice: through npm's .cmd shims, which take
   # arguments unquoted unless they hold a space, and in the mcp-remote bridge

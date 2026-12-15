@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Deploy apps from your coding agent | spawnpoint</title>
+    <title>Deploy with a prompt. Share with a link | spawnpoint</title>
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -19,29 +19,29 @@
       rel="stylesheet"
     />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Agent-readable site index (llms.txt)" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=11" />
     <link rel="canonical" href="https://getspawnpoint.com/" />
 
     <!-- Open Graph / Discord / Twitter link preview -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="spawnpoint" />
-    <meta property="og:title" content="Deploy apps from your coding agent | spawnpoint" />
+    <meta property="og:title" content="Deploy with a prompt. Share with a link | spawnpoint" />
     <meta
       property="og:description"
       content="Deploy an app from Claude Code, Codex, or Grok Build. Invite clients by email, send a private link, and keep the same address when you deploy updates."
     />
     <meta property="og:url" content="https://getspawnpoint.com/" />
-    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=10" />
+    <meta property="og:image" content="https://getspawnpoint.com/og.png?v=11" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Deploy apps from your coding agent | spawnpoint" />
+    <meta property="og:image:alt" content="Deploy with a prompt. Share with a link | spawnpoint" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Deploy apps from your coding agent | spawnpoint" />
+    <meta name="twitter:title" content="Deploy with a prompt. Share with a link | spawnpoint" />
     <meta
       name="twitter:description"
       content="Deploy an app from Claude Code, Codex, or Grok Build. Invite clients by email, send a private link, and keep the same address when you deploy updates."
     />
-    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=10" />
+    <meta name="twitter:image" content="https://getspawnpoint.com/og.png?v=11" />
     <meta name="theme-color" content="#171717" />
     <script type="application/ld+json">
 {
@@ -52,7 +52,7 @@
       "@id": "https://getspawnpoint.com/#organization",
       "name": "spawnpoint",
       "legalName": "spawnpoint Inc.",
-      "slogan": "Deploy apps from your coding agent",
+      "slogan": "Deploy with a prompt. Share with a link.",
       "description": "Deploy an app from Claude Code, Codex, or Grok Build. Invite clients by email, send a private link, and keep the same address when you deploy updates.",
       "disambiguatingDescription": "Hosting for web apps deployed from coding agents with private access, managed storage, and client handoff.",
       "url": "https://getspawnpoint.com/",
@@ -127,9 +127,9 @@
         </div>
         <div class="lp-container lp-hero-inner">
           <div class="lp-hero-head">
-            <h1 id="hero-title">Deploy apps from your coding&nbsp;agent.</h1>
+            <h1 id="hero-title">Deploy with a prompt. <span>Share with a link.</span></h1>
             <p class="lp-hero-lead">
-              Turn a local app into a private link for a client or teammate. When you deploy an update, the link stays the same.
+              Ask your coding agent to put your app online. Clients and teammates can open the same private link to see each update.
             </p>
             <div class="lp-hero-cta">
               <a class="lp-btn lp-btn-light" href="getting-started.html">Deploy your first app</a>
@@ -198,60 +198,35 @@
 
       <!-- ===== Solution ===== -->
       <section id="how" class="lp-section" aria-labelledby="solution-title">
-        <div id="launch" class="lp-wrap lp-how">
-          <div>
-            <div class="lp-head">
-              <h2 id="solution-title">From your laptop to a client review</h2>
-            </div>
-            <ol class="lp-steps">
-              <li class="lp-step">
-                <span class="num lp-glass" aria-hidden="true"></span>
-                <div>
-                  <h3>Connect your agent once</h3>
-                  <p>Paste this into Claude Code, Codex, <a href="agents.html#grok-build" class="link">Grok Build</a>, or <a href="agents.html" class="link">another supported agent</a>. Sign in when prompted.</p>
-                  <div class="lp-cmd"><code>Install spawnpoint for yourself: <span style="display:inline-block;max-width:100%">https://getspawnpoint.com/install</span></code><button class="lp-copy" type="button" aria-label="Copy the install message" hidden>Copy</button></div>
-                </div>
-              </li>
-              <li class="lp-step">
-                <span class="num lp-glass" aria-hidden="true"></span>
-                <div>
-                  <h3>Deploy the app you built</h3>
-                  <p>Open the project in your agent and send this request. Check the link yourself before sharing it.</p>
-                  <div class="lp-cmd"><code>Deploy this app on spawnpoint. Keep it private and give me the link.</code><button class="lp-copy" type="button" aria-label="Copy the deploy message" hidden>Copy</button></div>
-                </div>
-              </li>
-              <li class="lp-step">
-                <span class="num lp-glass" aria-hidden="true"></span>
-                <div>
-                  <h3>Choose who can open it</h3>
-                  <p>Invite your client by email. They enter a code from their inbox and open the app without a spawnpoint account. After feedback, ask your agent to update the same project.</p>
-                </div>
-              </li>
-            </ol>
+        <div id="launch" class="lp-wrap">
+          <div class="lp-head">
+            <h2 id="solution-title">From your laptop to a client review</h2>
           </div>
-          <!-- Fig 1: a cartridge changer that shows "say it again". brand/fig-changer.js
-               draws it and is built by figures/changer/build.mjs; the loader below
-               fetches it once the slot is near the screen. Without script, the grid art stays. -->
-          <div id="fig-changer" class="iso lp-how-art" style="min-height: 340px">
-            <noscript><img class="lp-art" src="brand/fig-changer.png" width="572" height="400" alt="A cartridge changer: version 3 is live on the lunch-orders.spwt.app address plate." loading="lazy" /></noscript>
-          </div>
-          <script>
-            (function () {
-              var slot = document.getElementById("fig-changer");
-              function load() {
-                var s = document.createElement("script");
-                s.src = "brand/fig-changer.js";
-                document.body.appendChild(s);
-              }
-              if (!("IntersectionObserver" in window)) return load();
-              var seen = new IntersectionObserver(function (entries) {
-                if (!entries.some(function (e) { return e.isIntersecting; })) return;
-                seen.disconnect();
-                load();
-              }, { rootMargin: "600px 0px" });
-              seen.observe(slot);
-            })();
-          </script>
+          <ol class="lp-steps">
+            <li class="lp-step">
+              <span class="num lp-glass" aria-hidden="true"></span>
+              <div>
+                <h3>Connect your agent once</h3>
+                <p>Paste this into Claude Code, Codex, <a href="agents.html#grok-build" class="link">Grok Build</a>, or <a href="agents.html" class="link">another supported agent</a>. Sign in when prompted.</p>
+                <div class="lp-cmd"><code>Install spawnpoint for yourself: <span style="display:inline-block;max-width:100%">https://getspawnpoint.com/install</span></code><button class="lp-copy" type="button" aria-label="Copy the install message" hidden>Copy</button></div>
+              </div>
+            </li>
+            <li class="lp-step">
+              <span class="num lp-glass" aria-hidden="true"></span>
+              <div>
+                <h3>Deploy the app you built</h3>
+                <p>Open the project in your agent and send this request. Check the link yourself before sharing it.</p>
+                <div class="lp-cmd"><code>Deploy this app on spawnpoint. Keep it private and give me the link.</code><button class="lp-copy" type="button" aria-label="Copy the deploy message" hidden>Copy</button></div>
+              </div>
+            </li>
+            <li class="lp-step">
+              <span class="num lp-glass" aria-hidden="true"></span>
+              <div>
+                <h3>Choose who can open it</h3>
+                <p>Invite your client by email. They enter a code from their inbox and open the app without a spawnpoint account. After feedback, ask your agent to update the same project.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -392,61 +367,20 @@
       <section id="sharing" class="lp-section lp-dark theme-dark" aria-labelledby="benefits-title">
         <div class="lp-wrap">
           <div class="lp-head">
-            <h2 id="benefits-title">Control who sees your app and its data</h2>
+            <h2 id="benefits-title">Choose who can use your app</h2>
           </div>
-          <!-- Fig 2, the gate as a turnstile. brand/fig-turnstile.js draws it
-               (built by figures/turnstile/build.mjs) and loads once the slot is
-               near the screen; the slot keeps its height until then. -->
-          <style>
-            .ts-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xxl); align-items: center; margin-top: 56px; }
-            .ts-fig { container-type: inline-size; }
-            .ts-fig .fig-turnstile:empty { min-height: calc(88px + (100cqi - 40px) * 0.6667); border-radius: 16px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08); }
-            .ts-points { display: grid; gap: var(--space-xl); }
-            .ts-points .lp-benefit { text-align: left; }
-            .ts-points .lp-benefit p { margin: 0; max-width: 46ch; }
-            @media (max-width: 880px) {
-              .ts-layout { grid-template-columns: 1fr; gap: var(--space-xl); margin-top: 40px; }
-            }
-            @media (max-width: 560px) {
-              .ts-fig .fig-turnstile:empty { min-height: calc(104px + (100cqi - 16px) * 0.8267); }
-            }
-          </style>
-          <div class="ts-layout">
-            <div class="ts-fig">
-              <div id="fig-turnstile" class="iso fig-turnstile"></div>
-              <script>
-                (function () {
-                  var slot = document.getElementById("fig-turnstile");
-                  var load = function () {
-                    var s = document.createElement("script");
-                    s.src = "brand/fig-turnstile.js";
-                    s.defer = true;
-                    document.body.appendChild(s);
-                  };
-                  if (!slot) return;
-                  if (!("IntersectionObserver" in window)) return load();
-                  var seen = new IntersectionObserver(function (entries) {
-                    if (!entries[entries.length - 1].isIntersecting) return;
-                    seen.disconnect();
-                    load();
-                  }, { rootMargin: "600px 0px" });
-                  seen.observe(slot);
-                })();
-              </script>
+          <div class="lp-benefit-grid">
+            <div class="lp-benefit">
+              <h3>Private by default</h3>
+              <p>Personal apps start private to you. Team apps open for members. Make an app public when you want anyone with the link to use it.</p>
             </div>
-            <div class="ts-points">
-              <div class="lp-benefit">
-                <h3>Just you or your team</h3>
-                <p>Personal apps start private to you. Team apps open for members. Make an app public when you want anyone with the link to use it.</p>
-              </div>
-              <div class="lp-benefit">
-                <h3>A client or a whole company</h3>
-                <p>Invite an email address or allow a company domain. Set an expiry for a review, or revoke access when the work is done.</p>
-              </div>
-              <div class="lp-benefit">
-                <h3>Choose which AI models your team can use</h3>
-                <p>Admins can set an approved model list for built-in AI. Chat and embedding requests require ZDR endpoints. OpenRouter may retain content flagged by its abuse screening. <a href="security.html">How we handle your data</a></p>
-              </div>
+            <div class="lp-benefit">
+              <h3>Invite by email</h3>
+              <p>Invite an email address or allow a company domain. Set an expiry for a review, or revoke access when the work is done.</p>
+            </div>
+            <div class="lp-benefit">
+              <h3>Set AI model access</h3>
+              <p>Admins can set an approved model list for built-in AI. Chat and embedding requests require ZDR endpoints. OpenRouter may retain content flagged by its abuse screening. <a href="security.html">How we handle your data</a></p>
             </div>
           </div>
         </div>
@@ -519,7 +453,7 @@
             <a class="lp-wordmark" href="./" aria-label="spawnpoint home">
               <img class="brand-mark" src="brand/mark.svg" alt="" /><svg viewBox="0 0 336.4 63.3" aria-hidden="true" focusable="false"><use href="#mark" /></svg>
             </a>
-            <p class="tagline">Deploy apps from your coding agent.</p>
+            <p class="tagline">Deploy with a prompt. Share with a link.</p>
           </div>
           <div>
             <h4>Product</h4>
@@ -560,8 +494,8 @@
     </footer>
 
     <script src="app.js" defer></script>
-    <script src="landing-sea-angels.js?v=1" defer></script>
-    <script src="landing-terminal.js?v=1" defer></script>
+    <script src="landing-sea-angels.js?v=2" defer></script>
+    <script src="landing-terminal.js?v=2" defer></script>
     <script src="landing-agents.js?v=1" defer></script>
     <script src="landing-feature-cards.js?v=1" defer></script>
     <script>
@@ -583,12 +517,18 @@
         });
       })();
 
-      // The phone menu: the toggle opens the links under the bar, and a
-      // picked link, a click outside, or Escape closes them.
+      // Keep the sticky navigation independent of the hero animation.
       (function () {
         var nav = document.getElementById("lpNav");
         var toggle = document.getElementById("lpNavToggle");
         if (!nav || !toggle) return;
+        function syncNav() {
+          nav.classList.toggle("at-top", window.scrollY <= 0);
+        }
+        syncNav();
+        window.addEventListener("scroll", syncNav, { passive: true });
+        window.addEventListener("pageshow", syncNav);
+
         function setOpen(open) {
           nav.classList.toggle("open", open);
           toggle.setAttribute("aria-expanded", String(open));
