@@ -118,8 +118,8 @@ but not the deploy skill (that rides the plugin the installer adds).
 ### Grok Build
 1. Run the installer with `grok` on PATH. For a manual connection, run
    `grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp`.
-2. Restart Grok Build. Ask it to list your spawnpoint projects and sign in
-   through the browser. Check the connection with `grok mcp doctor spawnpoint`.
+2. Run `grok mcp login spawnpoint` and approve the sign-in in your browser.
+   Restart Grok Build. Check the connection with `grok mcp doctor spawnpoint`.
 3. Ask Grok Build to deploy the current project privately. Open the returned
    link and verify the app before inviting anyone.
 
@@ -964,7 +964,7 @@ Start with a working app in Claude Code, Codex, [Grok Build](https://getspawnpoi
 2. **Sign in.** Sign in once in the browser for each agent. Your agent tells you the step when the install finishes. **There is never a key to copy**: sign-in uses OAuth, and your agent stores and refreshes its own credentials.
   - **Claude Code**: restart it, run `/mcp`, pick **spawnpoint**, choose **Authenticate**.
   - **Codex**: run `codex mcp login spawnpoint`.
-  - **Grok Build** users can restart the agent and ask it to list their spawnpoint projects. Approve the sign-in in your browser. [Setup details](https://getspawnpoint.com/agents.html#grok-build)
+  - **Grok Build** users can run `grok mcp login spawnpoint`, approve the sign-in in a browser, and restart Grok Build. [Setup details](https://getspawnpoint.com/agents.html#grok-build)
   - **opencode**: run `opencode mcp auth spawnpoint`.
   - **GitHub Copilot** (CLI or VS Code): use any spawnpoint tool once and approve the sign-in prompt.
   - Other agents: see [Supported agents](https://getspawnpoint.com/agents.html).
@@ -1081,8 +1081,9 @@ This route adds spawnpoint to Claude chat and Cowork; the Code tab reads the sam
 1. Run the installer above with the `grok` command available. It registers spawnpoint for your user. To connect only Grok Build by hand, run this command instead.
 
 `grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp`
-2. Restart Grok Build and ask it to list your spawnpoint projects. Approve the browser sign-in. You can check the connection with `grok mcp doctor spawnpoint`.
-3. Open the app folder and ask Grok Build, “Deploy this app on spawnpoint. Keep it private and give me the link.”
+2. Run `grok mcp login spawnpoint` and approve the sign-in in your browser.
+3. Restart Grok Build and ask it to list your spawnpoint projects. Check the connection with `grok mcp doctor spawnpoint`.
+4. Open the app folder and ask Grok Build, “Deploy this app on spawnpoint. Keep it private and give me the link.”
 
 If the installer finds a different or disabled entry called `spawnpoint`, review it in `/mcps` before retrying. [Follow a client dashboard from deploy to review](https://getspawnpoint.com/blog/deploy-an-app-from-grok-build/).
 
@@ -1179,8 +1180,9 @@ Then say **"deploy this"** and you get a link back.
 1. Run the installer above with the `grok` command available. It registers spawnpoint for your user. To connect only Grok Build by hand, run this command instead.
 
 `grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp`
-2. Restart Grok Build and ask it to list your spawnpoint projects. Approve the browser sign-in. You can check the connection with `grok mcp doctor spawnpoint`.
-3. Open the app folder and ask Grok Build, “Deploy this app on spawnpoint. Keep it private and give me the link.”
+2. Run `grok mcp login spawnpoint` and approve the sign-in in your browser.
+3. Restart Grok Build and ask it to list your spawnpoint projects. Check the connection with `grok mcp doctor spawnpoint`.
+4. Open the app folder and ask Grok Build, “Deploy this app on spawnpoint. Keep it private and give me the link.”
 
 If the installer finds a different or disabled entry called `spawnpoint`, review it in `/mcps` before retrying.
 

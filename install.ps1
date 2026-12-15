@@ -477,7 +477,7 @@ function Wire-Grok {
     Warn "could not register. Try grok mcp add --transport http spawnpoint $MCP"
     return $false
   }
-  AddStep '  Grok Build:   restart Grok Build, use spawnpoint and approve the sign-in in your browser.'
+  AddStep "  Grok Build:   run $(Typed $exe 'grok') mcp login spawnpoint (approve in the browser), then restart Grok Build."
   return $true
 }
 

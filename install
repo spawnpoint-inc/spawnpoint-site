@@ -293,7 +293,7 @@ wire_grok() {
     return 1
   fi
   STEPS="$STEPS
-  Grok Build:   restart Grok Build, use spawnpoint and approve the sign-in in your browser."
+  Grok Build:   run grok mcp login spawnpoint (approve in the browser), then restart Grok Build."
 }
 
 # ---- Cursor (IDE + cursor-agent share ~/.cursor/mcp.json) ------------------

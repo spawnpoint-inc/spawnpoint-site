@@ -70,10 +70,12 @@ with sample records first.</p>
 to connect Grok Build, you can use its own command in a terminal instead.</p>
 <pre><code class="language-sh">grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp
 </code></pre>
-<p>Restart Grok Build and ask it to list your spawnpoint projects. Approve
-the sign-in in your browser. An empty list is fine for a new account.
-If Grok Build cannot find spawnpoint, run
-<code>grok mcp doctor spawnpoint</code> and check the <a href="/agents.html#grok-build">connection steps</a>.</p>
+<p>Next, run this command in a terminal and approve the sign-in in your browser.</p>
+<pre><code class="language-sh">grok mcp login spawnpoint
+</code></pre>
+<p>Restart Grok Build and ask it to list your spawnpoint projects. An empty
+list is fine for a new account. If Grok Build cannot find spawnpoint,
+run <code>grok mcp doctor spawnpoint</code> and check the <a href="/agents.html#grok-build">connection steps</a>.</p>
 <h2 id="check-the-first-deployment">Check the first deployment</h2>
 <p>In the dashboard folder, ask Grok Build to run the app, check that it
 uses your sample records, and flag any credentials in the files it plans

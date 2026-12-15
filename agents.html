@@ -167,7 +167,8 @@
         <li>Run the installer above with the <code>grok</code> command available. It registers spawnpoint for your user. To connect only Grok Build by hand, run this command instead.
           <div class="snippet cmdline"><code id="grok-command">grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp</code><button class="btn btn-secondary btn-sm" type="button" data-copy="grok-command">Copy</button></div>
         </li>
-        <li>Restart Grok Build and ask it to list your spawnpoint projects. Approve the browser sign-in. You can check the connection with <code>grok mcp doctor spawnpoint</code>.</li>
+        <li>Run <code>grok mcp login spawnpoint</code> and approve the sign-in in your browser.</li>
+        <li>Restart Grok Build and ask it to list your spawnpoint projects. Check the connection with <code>grok mcp doctor spawnpoint</code>.</li>
         <li>Open the app folder and ask Grok Build, “Deploy this app on spawnpoint. Keep it private and give me the link.”</li>
       </ol>
       <p class="note">If the installer finds a different or disabled entry called <code>spawnpoint</code>, review it in <code>/mcps</code> before retrying. <a class="link" href="/blog/deploy-an-app-from-grok-build/">Follow a client dashboard from deploy to review</a>.</p>

@@ -118,8 +118,8 @@ but not the deploy skill (that rides the plugin the installer adds).
 ### Grok Build
 1. Run the installer with `grok` on PATH. For a manual connection, run
    `grok mcp add --transport http spawnpoint https://app.getspawnpoint.com/mcp`.
-2. Restart Grok Build. Ask it to list your spawnpoint projects and sign in
-   through the browser. Check the connection with `grok mcp doctor spawnpoint`.
+2. Run `grok mcp login spawnpoint` and approve the sign-in in your browser.
+   Restart Grok Build. Check the connection with `grok mcp doctor spawnpoint`.
 3. Ask Grok Build to deploy the current project privately. Open the returned
    link and verify the app before inviting anyone.
 

@@ -76,7 +76,7 @@ chmod 755 "$BIN/grok"
 run_install SPAWNPOINT_AGENT=grok
 check "registered spawnpoint" [ "$CODE" -eq 0 ]
 check "uses the HTTP endpoint" grep -Fxq "$MCP" "$STATE/grok"
-check "prints the browser sign-in step" grep -q 'Grok Build:.*browser' <<<"$OUT"
+check "prints the browser sign-in step" grep -q 'Grok Build:.*grok mcp login spawnpoint.*browser' <<<"$OUT"
 run_install SPAWNPOINT_AGENT=grok
 check "second run finds the existing server" grep -q 'MCP server already registered' <<<"$OUT"
 echo 'https://other.example/mcp (project)' >"$STATE/grok"

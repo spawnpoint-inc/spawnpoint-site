@@ -203,7 +203,8 @@ try {
   Check ($set.extraKnownMarketplaces.spawnpoint.autoUpdate -eq $true -and $set.extraKnownMarketplaces.spawnpoint.source.repo -eq 'spawnpoint-inc/spawnpoint-plugin') 'plugin auto-update is on'
   Check (-not (Calls).Contains('WindowsApps')) 'the WindowsApps claude (the app launcher) is never run'
   Check ((Servers 'codex')['spawnpoint'] -eq $MCP) 'Codex has spawnpoint'
-  Check ((Servers 'grok')['spawnpoint'] -eq $MCP -and $o.Contains('restart Grok Build')) 'Grok Build has spawnpoint and sign-in instructions'
+  $grokCmd = if ($OnWindows) { 'grok.cmd' } else { 'grok' }
+  Check ((Servers 'grok')['spawnpoint'] -eq $MCP -and $o.Contains("$grokCmd mcp login spawnpoint")) 'Grok Build has spawnpoint and sign-in instructions'
   Check ((Servers 'opencode')['spawnpoint'] -eq $MCP) 'opencode has spawnpoint'
   Check ((Servers 'copilot')['spawnpoint'] -eq $MCP) 'Copilot CLI has spawnpoint (over --transport http)'
   Check ((Servers 'agy')['spawnpoint'] -eq $MCP) 'Antigravity got it through agy mcp add'
@@ -238,7 +239,6 @@ try {
 
   # ------------------------------------------------------------------------
   Case 'Grok Build preserves existing servers'
-  $grokCmd = if ($OnWindows) { 'grok.cmd' } else { 'grok' }
   Check ((Count (Calls) "$grokCmd mcp add") -eq 1) 'second run did not write again'
   $st = Json (P $State 'grok.json')
   $st.servers.spawnpoint = 'https://other.example/mcp'
