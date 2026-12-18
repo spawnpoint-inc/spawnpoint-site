@@ -44,7 +44,10 @@
       return { row, content, value, caret, count: -1, progress: null, points: typed ? checkpoints(value) : null };
     })
   }));
-  let elapsed = reduce.matches ? timing.hold : 0;
+  // Read preference changes in one place. A frame can see a new media query
+  // before the change event and stop playback with a half-typed line.
+  let reducedMotion = reduce.matches;
+  let elapsed = reducedMotion ? timing.hold : 0;
   let started = false, visible = false, ready = false, suspended = false;
   let raf = 0, last = null, active = -1;
   const text = (row, count) => {
@@ -53,7 +56,7 @@
   };
   function render() {
     const index = Math.floor(elapsed / timing.scene) % scenes.length;
-    const t = elapsed % timing.scene, complete = reduce.matches;
+    const t = elapsed % timing.scene, complete = reducedMotion;
     if (active !== index) {
       scenes.forEach((s, i) => { s.root.dataset.active = String(i === index); });
       active = index; terminal.dataset.scenario = scenes[index].root.dataset.scene;
@@ -75,7 +78,7 @@
     }
     terminal.dataset.elapsed = String(Math.round(elapsed));
   }
-  function running() { return ready && started && visible && !document.hidden && !suspended && !reduce.matches; }
+  function running() { return ready && started && visible && !document.hidden && !suspended && !reducedMotion; }
   function frame(now) {
     raf = 0;
     if (!running()) { last = null; return; }
@@ -83,7 +86,7 @@
     last = now; render(); raf = requestAnimationFrame(frame);
   }
   function update() {
-    terminal.dataset.playback = reduce.matches ? 'reduced' : running() ? 'playing' : 'waiting';
+    terminal.dataset.playback = reducedMotion ? 'reduced' : running() ? 'playing' : 'waiting';
     if (!running()) { cancelAnimationFrame(raf); raf = 0; last = null; }
     else if (!raf) raf = requestAnimationFrame(frame);
   }
@@ -96,8 +99,9 @@
   document.addEventListener('visibilitychange', update);
   window.addEventListener('pagehide', () => { suspended = true; update(); });
   window.addEventListener('pageshow', () => { suspended = false; update(); });
-  reduce.addEventListener('change', () => {
-    if (reduce.matches) elapsed = Math.floor(elapsed / timing.scene) * timing.scene + timing.hold;
+  reduce.addEventListener('change', event => {
+    reducedMotion = event.matches;
+    if (reducedMotion) elapsed = Math.floor(elapsed / timing.scene) * timing.scene + timing.hold;
     render(); update();
   });
   // CSS sizing content responds to width/font changes without resetting playback.

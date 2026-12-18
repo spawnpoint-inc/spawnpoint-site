@@ -8,6 +8,7 @@ const out = process.env.HOMEPAGE_OUTPUT || path.join(require('node:os').tmpdir()
 const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 assert.equal(source.includes('combined-review'), false);
 assert.equal(source.includes('prototypes/'), false);
+assert.doesNotMatch(source, /fig-(changer|turnstile)/);
 assert.equal(fs.readFileSync(path.join(__dirname, '../llms-full.txt'), 'utf8').includes('SPAWNPOINT_TEAM=k7q2'), false);
 fs.mkdirSync(out, { recursive: true });
 
@@ -18,7 +19,7 @@ fs.mkdirSync(out, { recursive: true });
     page.on('pageerror', e => errors.push(e.message));
     page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) badResponses.push(`${r.status()} ${r.url()}`); });
   }
-  for (const width of [320, 390, 680, 880, 881, 960, 1024, 1200, 1440, 1920]) {
+  for (const width of [320, 390, 560, 561, 680, 777, 880, 881, 960, 1024, 1200, 1440, 1920]) {
     const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
     track(page);
     await page.goto(base);
@@ -46,7 +47,26 @@ fs.mkdirSync(out, { recursive: true });
     for (const action of ['install', 'deploy']) {
       assert.ok(await page.getByRole('button', { name: 'Copy the ' + action + ' message' }).isVisible());
     }
-    assert.match(await page.locator('#hero-title').innerText(), /Deploy apps from your coding\s+agent/);
+    const title = page.locator('#hero-title');
+    assert.equal((await title.innerText()).replace(/\s+/g, ' ').trim(), 'Deploy with a prompt. Share with a link.');
+    assert.equal(await title.evaluate(h => Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight))), 2);
+    assert.equal(await page.locator('#how .lp-step').count(), 3);
+    assert.equal(await page.locator('#sharing .lp-benefit').count(), 3);
+
+    // Scroll the heading under the sticky bar, where the old transparent header
+    // made its white controls and the white headline run into one another.
+    const nav = page.locator('#lpNav');
+    const waitForNavColor = color => page.waitForFunction(expected =>
+      getComputedStyle(document.getElementById('lpNav')).backgroundColor === expected, color, { timeout: 3000 });
+    await waitForNavColor(geometry.background);
+    assert.ok((await title.boundingBox()).y >= (await nav.boundingBox()).height);
+    await title.evaluate(h => window.scrollTo({ top: h.getBoundingClientRect().top + 8, behavior: 'instant' }));
+    await waitForNavColor('rgb(23, 23, 23)');
+    assert.equal((await nav.boundingBox()).y, 0);
+    const scrolled = await title.boundingBox();
+    assert.ok(scrolled.y < 0 && scrolled.y + scrolled.height > 0);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await waitForNavColor(geometry.background);
     assert.equal(await page.locator('#agents .lp-agent-list .sr-only').filter({ hasText: /^Grok Build$/ }).count(), 1);
     const missingTargets = await page.locator('a[href^="#"]').evaluateAll(links =>
       links.map(link => link.hash.slice(1)).filter(id => id && !document.getElementById(id)));
@@ -60,7 +80,12 @@ fs.mkdirSync(out, { recursive: true });
       await page.locator('#lpNavToggle').click();
       await page.locator('#lpNavLinks a[href="#how"]').click();
       assert.equal(await page.locator('#lpNavToggle').getAttribute('aria-expanded'), 'false');
+      await page.waitForFunction(() => scrollY > 0);
+      assert.ok((await page.locator('#solution-title').boundingBox()).y >= (await nav.boundingBox()).height);
       await page.evaluate(() => scrollTo(0, 0));
+    } else {
+      const linkHeights = await page.locator('#lpNavLinks a:visible').evaluateAll(links => links.map(a => a.offsetHeight));
+      assert.equal(new Set(linkHeights).size, 1, 'Desktop navigation labels stay on one line');
     }
     if ([390, 1440].includes(width)) {
       await page.screenshot({ path: path.join(out, `hero-${width}.png`) });

@@ -66,7 +66,7 @@ warn() { printf '  %s! %s%s\n' "$RED" "$1" "$RESET"; }
 die()  { printf '  %sx %s%s\n' "$RED" "$1" "$RESET" >&2; exit 1; }
 
 printf '\n  %s sp %s %sspawnpoint%s\n' "$SP_MARK" "$RESET" "$BOLD" "$RESET"
-printf "       %sdeploy apps from your coding agent%s\n\n" "$DIM" "$RESET"
+printf "       %sdeploy with a prompt. share with a link.%s\n\n" "$DIM" "$RESET"
 
 URL="${SPAWNPOINT_URL:-https://app.getspawnpoint.com}"
 AGENTS="${SPAWNPOINT_AGENT:-}"

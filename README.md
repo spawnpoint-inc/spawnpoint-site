@@ -38,8 +38,7 @@ irm https://getspawnpoint.com/install.ps1 | iex
 | `llms-full.txt` | `llms.txt` plus every docs page as markdown, **generated**: run `python3 scripts/build-llms-full.py` after editing a docs page or `llms.txt`, and commit both |
 | `d66d058d8e28358b8bfa5b27d8bd98f6.txt` | The IndexNow key (indexnow.org): lets Bing and others be told the moment a page changes (`python3 scripts/ping-indexnow.py --all`, or name the pages). Not a secret; it only proves we own the domain |
 | `og-image.html`, `og.png` | Social card (source + render): screenshot `og-image.html` at 1200x630 with reduced motion on, then bump `og.png?v=` on every page and in the app repo's blog template |
-| `brand/` | Brand art and the landing page's scripts. `flock.js` draws the hero from `flock-frames.js`, which is **generated** from `flock-pink.mp4` by `python3 scripts/build-flock.py`; `fig-*.js` are **generated** by `figures/`; `icon-512.png` is the square logo that listings show (the MCP registry entry's `icons`, and through it Glama); `email-mark.png` is the mark every spawnpoint email loads (50 by 32, shown at 25 by 16, transparent so it reads on light and dark mail), so keep its path and size |
-| `figures/` | The landing page's explainer figures: `node figures/<name>/build.mjs` writes `brand/fig-<name>.js`. Drawn with the anatomy skill, whose kit is vendored in `figures/anatomy/` (MIT) |
+| `brand/` | Brand art and the landing page's scripts. `flock.js` draws the hero from `flock-frames.js`, which is **generated** from `flock-pink.mp4` by `python3 scripts/build-flock.py`; `icon-512.png` is the square logo that listings show (the MCP registry entry's `icons`, and through it Glama); `email-mark.png` is the mark every spawnpoint email loads (50 by 32, shown at 25 by 16, transparent so it reads on light and dark mail), so keep its path and size |
 | (none) | Design docs for site changes go in the app repo's `docs/` (`docs/site-rework.md`: the 2026-10 positioning), never here: Pages serves every file in this repo to anyone |
 | `favicon.svg` | The block S mark |
 | `.nojekyll` | Tells Pages to serve files as-is, no Jekyll |
@@ -56,9 +55,9 @@ python3 -m http.server 8000
 The homepage adds a centered hero and terminal, a compatible-agent carousel, and
 three team-app illustrations. Their rules (`.lp-v2`, `.lp-hero-v2`, `.fc-*`) live
 in the app repo's `static/tailwind.css`, at the end and outside every layer, and
-reach this site in the copied `styles.css` like every other rule. The later
-homepage sections retain their existing markup and styles. The marketing site lives in this repository; the product
-server redirects its root here.
+reach this site in the copied `styles.css` like every other rule. The sticky
+header matches the hero at the top and switches to charcoal on scroll. The
+product server redirects its root to this site.
 
 Motion respects reduced-motion preferences, tab visibility, and viewport
 visibility. Desktop uses six sea angels, narrow desktop uses two, and screens
