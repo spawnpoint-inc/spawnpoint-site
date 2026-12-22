@@ -295,7 +295,7 @@ The answers teams ask for before moving real work (https://getspawnpoint.com/how
   `database.backups.restore_url` is the page. A removed database is restorable for 7
   days from the console; restore to a point in time between two nights is not
   available. To move an app and its database to a client’s account, use the console’s Hand over action or draft an offer with `transfer_project`. The client accepts in their console.
-- Spawnpoint sends chat and embedding requests through OpenRouter. Every request requires a zero data retention endpoint on the model’s approved provider list and denies provider data collection. Spawnpoint records the project, model, token counts, cost and time. OpenRouter may retain content its abuse screening flags.
+- By default, spawnpoint routes built-in AI through OpenRouter to approved endpoints that require zero data retention and deny data collection. OpenRouter may retain content its abuse screening flags. You can ask your agent to switch a project to OpenRelay, which processes requests under its own privacy policy. We record the project, provider, model, token counts, cost and time.
 - A team admin chooses which open models the team's apps can call through spawnpoint.
   Calls to any other model are refused, and every call is recorded with the model that
   answered it. The approved-models list applies to calls through spawnpoint's model
@@ -342,14 +342,24 @@ The answers teams ask for before moving real work (https://getspawnpoint.com/how
   request cap counts what is sent, so about 3 MiB of binary fits inline. `inference:
   true` runs the app's model calls on open models through spawnpoint: ask the user first,
   and when they choose it over their provider, the deploy mints the project's key and the
-  app's env carries `SPAWNPOINT_AI_URL`, `SPAWNPOINT_AI_KEY`, `SPAWNPOINT_AI_MODEL`, and
+  app's env carries `SPAWNPOINT_AI_URL`, `SPAWNPOINT_AI_KEY`, `SPAWNPOINT_AI_PROVIDER`, `SPAWNPOINT_AI_MODEL`, and
   (unless the user set their own) `OPENAI_BASE_URL` + `OPENAI_API_KEY` and
   `ANTHROPIC_BASE_URL` + `ANTHROPIC_API_KEY`, so the OpenAI and Anthropic SDKs need no
-  configuration. Chat (`gpt-oss-120b`, the default, and `gpt-oss-20b`;
+  configuration. OpenRouter is the default. Include `inference_provider: "openrelay"`
+  only when the user requests OpenRelay. This enables inference. Omit it on
+  redeploy to keep the current provider. On OpenRouter, chat (`gpt-oss-120b`, the default, and `gpt-oss-20b`;
   `mistral-large-3` for many languages), vision (`gemma-4-31b`, `gemma-4-26b`), and the
   Anthropic Messages format (on `gpt-oss-120b`), and multilingual embeddings (`bge-m3`, 1024 dimensions). Rebuild existing Cohere indexes before switching queries. Chat and embeddings require approved zero data retention endpoints through OpenRouter. No image generation, audio, or video (an app keeps its provider
-  for those, with its own key in env). Typed decisions (`laya`, `POST /ai/v1/decisions`) are retired: ask a
+  for those, with its own key in env). Typed decisions (`laya`, `POST /ai/v1/decisions`) are retired on OpenRouter. Ask a
   chat model for JSON in the prompt. `get_project`'s `ai` block lists the models.
+- `set_inference_provider` takes `project_id` and `provider` (`openrelay` or
+  `openrouter`) to enable or switch a server app without uploading files.
+  A running app restarts. Its URL and existing project key stay the same.
+  Verify `get_project` → `ai.provider` and `ai.models`. Use `SPAWNPOINT_AI_MODEL`
+  for chat. OpenRelay defaults to `glm-5.3-flash` for chat, images and Messages,
+  offers `bge-m3` for embeddings and `clef-flash` or `qwen3.6-35b-decide` for
+  `POST /ai/v1/decisions`. OpenRelay has its own terms at https://openrelay.inc/privacy.
+  Never silently switch providers or pass a provider credential into the app.
 - `create_upload`: mint a single-use URL to upload a gzipped tar of the app instead of
   inlining file contents; pass the returned `upload_id` to `deploy_project`. The fast
   path for files that already exist on disk, the better path for binary files, and the

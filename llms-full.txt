@@ -295,7 +295,7 @@ The answers teams ask for before moving real work (https://getspawnpoint.com/how
   `database.backups.restore_url` is the page. A removed database is restorable for 7
   days from the console; restore to a point in time between two nights is not
   available. To move an app and its database to a client’s account, use the console’s Hand over action or draft an offer with `transfer_project`. The client accepts in their console.
-- Spawnpoint sends chat and embedding requests through OpenRouter. Every request requires a zero data retention endpoint on the model’s approved provider list and denies provider data collection. Spawnpoint records the project, model, token counts, cost and time. OpenRouter may retain content its abuse screening flags.
+- By default, spawnpoint routes built-in AI through OpenRouter to approved endpoints that require zero data retention and deny data collection. OpenRouter may retain content its abuse screening flags. You can ask your agent to switch a project to OpenRelay, which processes requests under its own privacy policy. We record the project, provider, model, token counts, cost and time.
 - A team admin chooses which open models the team's apps can call through spawnpoint.
   Calls to any other model are refused, and every call is recorded with the model that
   answered it. The approved-models list applies to calls through spawnpoint's model
@@ -342,14 +342,24 @@ The answers teams ask for before moving real work (https://getspawnpoint.com/how
   request cap counts what is sent, so about 3 MiB of binary fits inline. `inference:
   true` runs the app's model calls on open models through spawnpoint: ask the user first,
   and when they choose it over their provider, the deploy mints the project's key and the
-  app's env carries `SPAWNPOINT_AI_URL`, `SPAWNPOINT_AI_KEY`, `SPAWNPOINT_AI_MODEL`, and
+  app's env carries `SPAWNPOINT_AI_URL`, `SPAWNPOINT_AI_KEY`, `SPAWNPOINT_AI_PROVIDER`, `SPAWNPOINT_AI_MODEL`, and
   (unless the user set their own) `OPENAI_BASE_URL` + `OPENAI_API_KEY` and
   `ANTHROPIC_BASE_URL` + `ANTHROPIC_API_KEY`, so the OpenAI and Anthropic SDKs need no
-  configuration. Chat (`gpt-oss-120b`, the default, and `gpt-oss-20b`;
+  configuration. OpenRouter is the default. Include `inference_provider: "openrelay"`
+  only when the user requests OpenRelay. This enables inference. Omit it on
+  redeploy to keep the current provider. On OpenRouter, chat (`gpt-oss-120b`, the default, and `gpt-oss-20b`;
   `mistral-large-3` for many languages), vision (`gemma-4-31b`, `gemma-4-26b`), and the
   Anthropic Messages format (on `gpt-oss-120b`), and multilingual embeddings (`bge-m3`, 1024 dimensions). Rebuild existing Cohere indexes before switching queries. Chat and embeddings require approved zero data retention endpoints through OpenRouter. No image generation, audio, or video (an app keeps its provider
-  for those, with its own key in env). Typed decisions (`laya`, `POST /ai/v1/decisions`) are retired: ask a
+  for those, with its own key in env). Typed decisions (`laya`, `POST /ai/v1/decisions`) are retired on OpenRouter. Ask a
   chat model for JSON in the prompt. `get_project`'s `ai` block lists the models.
+- `set_inference_provider` takes `project_id` and `provider` (`openrelay` or
+  `openrouter`) to enable or switch a server app without uploading files.
+  A running app restarts. Its URL and existing project key stay the same.
+  Verify `get_project` → `ai.provider` and `ai.models`. Use `SPAWNPOINT_AI_MODEL`
+  for chat. OpenRelay defaults to `glm-5.3-flash` for chat, images and Messages,
+  offers `bge-m3` for embeddings and `clef-flash` or `qwen3.6-35b-decide` for
+  `POST /ai/v1/decisions`. OpenRelay has its own terms at https://openrelay.inc/privacy.
+  Never silently switch providers or pass a provider credential into the app.
 - `create_upload`: mint a single-use URL to upload a gzipped tar of the app instead of
   inlining file contents; pass the returned `upload_id` to `deploy_project`. The fast
   path for files that already exist on disk, the better path for binary files, and the
@@ -693,7 +703,7 @@ Invite an email address or allow a company domain. Set an expiry for a review, o
 
 ### Set AI model access
 
-Admins can set an approved model list for built-in AI. Chat and embedding requests require ZDR endpoints. OpenRouter may retain content flagged by its abuse screening. [How we handle your data](https://getspawnpoint.com/security.html)
+Admins can set an approved model list for built-in AI. OpenRouter uses zero data retention endpoints by default and may retain content flagged by its abuse screening. You can opt into OpenRelay under its own data policy. [How we handle your data](https://getspawnpoint.com/security.html)
 
 ## Plans
 
@@ -889,7 +899,7 @@ Yes. spawnpoint gives apps open-source AI models to use. When an app needs AI, t
 
 **Where do the open models run, and what is kept?**
 
-Spawnpoint sends chat and embedding requests through OpenRouter. Every request requires a zero data retention endpoint on the model’s approved provider list and denies provider data collection. Spawnpoint records the project, model, token counts, cost and time. OpenRouter may retain content its abuse screening flags. [How apps run](https://getspawnpoint.com/how-apps-run.html) has the details.
+By default, spawnpoint routes built-in AI through OpenRouter to approved endpoints that require zero data retention and deny data collection. OpenRouter may retain content its abuse screening flags. You can ask your agent to switch a project to OpenRelay, which processes requests under its own privacy policy. We record the project, provider, model, token counts, cost and time. [How apps run](https://getspawnpoint.com/how-apps-run.html) has the details.
 
 **Can we use our own domain?**
 
@@ -1291,6 +1301,7 @@ There are thirty-seven tools:
 - `get_project_visits`: who has opened a shared project, and when, and how many people opened a public one
 - `list_projects`: list your projects and their URLs
 - `terminate_project`: destroy a project's machine and free its URL (needs `confirm: true`)
+- `set_inference_provider` switches a server app between OpenRouter and OpenRelay
 - `set_env`: add, update, or remove a project's env vars on a live app, no redeploy
 - `whoami`: which account this session is connected to, its plan, and active projects
 - `schedule_teardown`: schedule (or cancel) a project's automatic termination
@@ -1322,7 +1333,8 @@ Input:
 - `visibility`: `restricted` (the default: only you and emails you share with) or `public` (anyone with the link)
 - `slug`: optional; the address, the part before `.spwt.app` (`lunch-orders` for lunch-orders.spwt.app: lowercase letters, digits, and hyphens, 3 to 40 characters). Left out, a new project's address is made from its name. On a redeploy, a different `slug` renames the app, and the old address forwards for 30 days. Needs a paid plan; on a team, only the member who built the app or a team admin can rename it
 - `teardown_in`: optional; terminate automatically after this long (`45m`, `2h`, `1d`; 5m to 30d). Move or cancel later with `schedule_teardown`
-- `inference`: optional; `true` runs the app's model calls on open models through spawnpoint, with no provider key. The deploy mints the project's key and the app's environment carries `SPAWNPOINT_AI_URL`, `SPAWNPOINT_AI_KEY`, `SPAWNPOINT_AI_MODEL`, and (unless you set your own) `OPENAI_BASE_URL` + `OPENAI_API_KEY` and `ANTHROPIC_BASE_URL` + `ANTHROPIC_API_KEY`, so the OpenAI and Anthropic SDKs need no configuration. Chat, vision, Anthropic Messages and BGE-M3 embeddings use approved OpenRouter endpoints with zero data retention. Embeddings have 1,024 dimensions. Keep your own provider key for image generation, audio and video. Agents ask you first
+- `inference`: optional; `true` runs the app's model calls on open models through spawnpoint, with no provider key. The deploy mints the project's key and the app's environment carries `SPAWNPOINT_AI_URL`, `SPAWNPOINT_AI_KEY`, `SPAWNPOINT_AI_MODEL`, and (unless you set your own) `OPENAI_BASE_URL` + `OPENAI_API_KEY` and `ANTHROPIC_BASE_URL` + `ANTHROPIC_API_KEY`, so the OpenAI and Anthropic SDKs need no configuration. By default, chat, vision, Anthropic Messages and BGE-M3 embeddings use approved OpenRouter endpoints with zero data retention. Embeddings have 1,024 dimensions. Keep your own provider key for image generation, audio and video. Agents ask you first
+- `inference_provider` enables built-in AI and chooses `openrouter` (default) or `openrelay`. Omit it on redeploy to keep the current provider.
 - `move_machine`: optional; `true` only when a redeploy was refused because the machine cannot start (the computer it lives on is full) and you agreed to move it. The app moves to a new machine, and files it kept in its data directory are deleted with the old one
 
 ```
@@ -1364,6 +1376,18 @@ get_project_visits({ "project_id": "proj_…" })
 Answers "did they look at it": each invited email with whether they have opened the link, when first and last, and a visit count (activity counts at most once a minute). An invited email with no `first_opened` has never opened it, and a revoked viewer keeps their history. Viewers appear by verifying their email at the gate.
 
 Visits without signing in (any page of a public project, or a restricted project's public paths) come back as `public_traffic`: for the last 30 days (`from` to `to`), the page views and visitors of each day that had any, and the sites visitors came from, by domain only. A visitor is an approximate count of one address and browser on one day, made without storing who it is, so adding days' visitors counts the same person once per day they came; `visitors_in_window` gives roughly how many people as an approximate range instead (`at_least` to `at_most`, or only `at_least` when a day is incomplete). A day marked `visitors_incomplete` lost some visitors to a limit, so its figure is a floor. Bots, link previews, and scripts are not counted. An empty `days` means no counted visits in those 30 days, not that nobody ever opened the app.
+
+### set_inference_provider
+
+Ask your agent to “Use OpenRelay for this project.” It can enable built-in AI or change a server app’s provider without uploading files. Use `openrouter` to switch back.
+
+```
+set_inference_provider({ "project_id": "proj_…", "provider": "openrelay" })
+```
+
+The switch changes where prompts go. [OpenRelay has its own data policy.](https://getspawnpoint.com/privacy.html#who-else) The app restarts with the same URL and project key. The response includes the provider, default model and available models. Check them later with `get_project` under `ai.provider`, `ai.model` and `ai.models`.
+
+Use `SPAWNPOINT_AI_MODEL` for chat and `SPAWNPOINT_AI_PROVIDER` to read the provider. OpenRelay defaults to `glm-5.3-flash` for chat, images and Anthropic Messages. It offers `bge-m3` for embeddings and `clef-flash` or `qwen3.6-35b-decide` for typed decisions. Check `GET /ai/v1/models` for supported capabilities and team approvals. Direct calls to other providers and hard-coded model names may need code changes.
 
 ### set_env
 
@@ -1778,7 +1802,9 @@ Before confirming, review the app’s settings. API keys you supplied move with 
 
 ## AI on open models
 
-Spawnpoint sends chat and embedding requests through OpenRouter. Every request requires a zero data retention endpoint on the model’s approved provider list and denies provider data collection. Spawnpoint records the project, model, token counts, cost and time. OpenRouter may retain content its abuse screening flags.
+Tell your agent “Use OpenRelay for this project” or “Switch this project back to OpenRouter.” A running app restarts with the new default model. Its URL and project key stay the same. The choice persists across deployments. See [how to switch providers](https://getspawnpoint.com/mcp.html#set-inference-provider).
+
+By default, spawnpoint routes built-in AI through OpenRouter to approved endpoints that require zero data retention and deny data collection. OpenRouter may retain content its abuse screening flags. You can ask your agent to switch a project to OpenRelay, which processes requests under its own privacy policy. We record the project, provider, model, token counts, cost and time.
 
 For multilingual search, use `bge-m3` to embed documents and queries into 1,024 dimensions. If your index uses Cohere Embed v3, rebuild it from the source text before switching queries. Teams that restrict models must approve BGE-M3 separately.
 
@@ -1833,7 +1859,7 @@ Only our founder can reach the machines, databases, and files that run your apps
 
 ## Where your data lives
 
-spawnpoint's own systems run on Amazon Web Services in the United States, in the us-west-2 region (Oregon): the spawnpoint server, both database servers, file storage, and backups. The machines your apps run on are there too, in the same region. Changes to our Amazon Web Services resources in that region are recorded in an audit log that we keep for a year. Spawnpoint sends chat and embedding requests through OpenRouter. Every request requires a zero data retention endpoint on the model’s approved provider list and denies provider data collection. Spawnpoint records the project, model, token counts, cost and time. OpenRouter may retain content its abuse screening flags. The [privacy policy](https://getspawnpoint.com/privacy.html) lists every provider and what each one receives.
+spawnpoint's own systems run on Amazon Web Services in the United States, in the us-west-2 region (Oregon): the spawnpoint server, both database servers, file storage, and backups. The machines your apps run on are there too, in the same region. Changes to our Amazon Web Services resources in that region are recorded in an audit log that we keep for a year. By default, spawnpoint routes built-in AI through OpenRouter to approved endpoints that require zero data retention and deny data collection. OpenRouter may retain content its abuse screening flags. You can ask your agent to switch a project to OpenRelay, which processes requests under its own privacy policy. We record the project, provider, model, token counts, cost and time. The [privacy policy](https://getspawnpoint.com/privacy.html) lists every provider and what each one receives.
 
 A team admin chooses which open models the team's apps can call through spawnpoint. Calls to any other model are refused, and every call is recorded with the model that answered it. The approved-models list applies to calls through spawnpoint's model endpoint. An app that uses its own provider key calls that provider directly, and spawnpoint does not see or limit those calls.
 
