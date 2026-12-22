@@ -269,6 +269,7 @@
         <li><code>get_project_visits</code>: who has opened a shared project, and when, and how many people opened a public one</li>
         <li><code>list_projects</code>: list your projects and their URLs</li>
         <li><code>terminate_project</code>: destroy a project's machine and free its URL (needs <code>confirm: true</code>)</li>
+        <li><code>set_inference_provider</code> switches a server app between OpenRouter and OpenRelay</li>
         <li><code>set_env</code>: add, update, or remove a project's env vars on a live app, no redeploy</li>
         <li><code>whoami</code>: which account this session is connected to, its plan, and active projects</li>
         <li><code>schedule_teardown</code>: schedule (or cancel) a project's automatic termination</li>
@@ -301,7 +302,8 @@
         <li><code>visibility</code>: <code>restricted</code> (the default: only you and emails you share with) or <code>public</code> (anyone with the link)</li>
         <li><code>slug</code>: optional; the address, the part before <code>.spwt.app</code> (<code>lunch-orders</code> for lunch-orders.spwt.app: lowercase letters, digits, and hyphens, 3 to 40 characters). Left out, a new project's address is made from its name. On a redeploy, a different <code>slug</code> renames the app, and the old address forwards for 30 days. Needs a paid plan; on a team, only the member who built the app or a team admin can rename it</li>
         <li><code>teardown_in</code>: optional; terminate automatically after this long (<code>45m</code>, <code>2h</code>, <code>1d</code>; 5m to 30d). Move or cancel later with <code>schedule_teardown</code></li>
-        <li><code>inference</code>: optional; <code>true</code> runs the app's model calls on open models through spawnpoint, with no provider key. The deploy mints the project's key and the app's environment carries <code>SPAWNPOINT_AI_URL</code>, <code>SPAWNPOINT_AI_KEY</code>, <code>SPAWNPOINT_AI_MODEL</code>, and (unless you set your own) <code>OPENAI_BASE_URL</code> + <code>OPENAI_API_KEY</code> and <code>ANTHROPIC_BASE_URL</code> + <code>ANTHROPIC_API_KEY</code>, so the OpenAI and Anthropic SDKs need no configuration. Chat, vision, Anthropic Messages and BGE-M3 embeddings use approved OpenRouter endpoints with zero data retention. Embeddings have 1,024 dimensions. Keep your own provider key for image generation, audio and video. Agents ask you first</li>
+        <li><code>inference</code>: optional; <code>true</code> runs the app's model calls on open models through spawnpoint, with no provider key. The deploy mints the project's key and the app's environment carries <code>SPAWNPOINT_AI_URL</code>, <code>SPAWNPOINT_AI_KEY</code>, <code>SPAWNPOINT_AI_MODEL</code>, and (unless you set your own) <code>OPENAI_BASE_URL</code> + <code>OPENAI_API_KEY</code> and <code>ANTHROPIC_BASE_URL</code> + <code>ANTHROPIC_API_KEY</code>, so the OpenAI and Anthropic SDKs need no configuration. By default, chat, vision, Anthropic Messages and BGE-M3 embeddings use approved OpenRouter endpoints with zero data retention. Embeddings have 1,024 dimensions. Keep your own provider key for image generation, audio and video. Agents ask you first</li>
+        <li><code>inference_provider</code> enables built-in AI and chooses <code>openrouter</code> (default) or <code>openrelay</code>. Omit it on redeploy to keep the current provider.</li>
         <li><code>move_machine</code>: optional; <code>true</code> only when a redeploy was refused because the machine cannot start (the computer it lives on is full) and you agreed to move it. The app moves to a new machine, and files it kept in its data directory are deleted with the old one</li>
       </ul>
       <pre><code>deploy_project({
@@ -358,6 +360,12 @@
       visitors to a limit, so its figure is a floor. Bots, link
       previews, and scripts are not counted. An empty <code>days</code> means no
       counted visits in those 30 days, not that nobody ever opened the app.</p>
+
+      <h3 id="set-inference-provider">set_inference_provider</h3>
+      <p>Ask your agent to “Use OpenRelay for this project.” It can enable built-in AI or change a server app’s provider without uploading files. Use <code>openrouter</code> to switch back.</p>
+      <pre><code>set_inference_provider({ "project_id": "proj_…", "provider": "openrelay" })</code></pre>
+      <p>The switch changes where prompts go. <a class="link" href="privacy.html#who-else">OpenRelay has its own data policy.</a> The app restarts with the same URL and project key. The response includes the provider, default model and available models. Check them later with <code>get_project</code> under <code>ai.provider</code>, <code>ai.model</code> and <code>ai.models</code>.</p>
+      <p>Use <code>SPAWNPOINT_AI_MODEL</code> for chat and <code>SPAWNPOINT_AI_PROVIDER</code> to read the provider. OpenRelay defaults to <code>glm-5.3-flash</code> for chat, images and Anthropic Messages. It offers <code>bge-m3</code> for embeddings and <code>clef-flash</code> or <code>qwen3.6-35b-decide</code> for typed decisions. Check <code>GET /ai/v1/models</code> for supported capabilities and team approvals. Direct calls to other providers and hard-coded model names may need code changes.</p>
 
       <h3>set_env</h3>
       <pre><code>set_env({ "project_id": "proj_…", "set": { "API_KEY": "sk_…" }, "unset": ["OLD_VAR"] })

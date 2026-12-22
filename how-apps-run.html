@@ -148,8 +148,9 @@
       <p>A personal app can move into your team. To give an app to a client, open its project page, choose <b>Hand over this app</b>, and enter their email. Your agent can also draft the offer for you to confirm. The client has seven days to accept in their console. The app keeps its spawnpoint link, database, and stored files.</p>
       <p>Before confirming, review the app’s settings. API keys you supplied move with the app. A link on the sending team’s domain forwards for 30 days. The new owner has 14 days to verify any custom domain you include.</p>
 
-      <h2>AI on open models</h2>
-      <p>Spawnpoint sends chat and embedding requests through OpenRouter. Every request requires a zero data retention endpoint on the model’s approved provider list and denies provider data collection. Spawnpoint records the project, model, token counts, cost and time. OpenRouter may retain content its abuse screening flags.</p>
+      <h2 id="inference">AI on open models</h2>
+      <p>Tell your agent “Use OpenRelay for this project” or “Switch this project back to OpenRouter.” A running app restarts with the new default model. Its URL and project key stay the same. The choice persists across deployments. See <a class="link" href="mcp.html#set-inference-provider">how to switch providers</a>.</p>
+      <p>By default, spawnpoint routes built-in AI through OpenRouter to approved endpoints that require zero data retention and deny data collection. OpenRouter may retain content its abuse screening flags. You can ask your agent to switch a project to OpenRelay, which processes requests under its own privacy policy. We record the project, provider, model, token counts, cost and time.</p>
       <p>For multilingual search, use <code>bge-m3</code> to embed documents and queries into 1,024 dimensions. If your index uses Cohere Embed v3, rebuild it from the source text before switching queries. Teams that restrict models must approve BGE-M3 separately.</p>
 
       <h2>Building apps for clients</h2>
